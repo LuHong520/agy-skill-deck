@@ -1,0 +1,13 @@
+{
+  "command": "node",
+  "args": [
+    "server.mjs"
+  ],
+  "restart_policy": "always",
+  "display_name": "反重力技能面板",
+  "description": "实时同步原生 / Skill 菜单并注入图块覆盖面板；提供偏好持久化；注入失效时自动退回原生竖排菜单。",
+  "has_web_ui": false,
+  "agent_permissions": {
+    "allows_user_interactions": false
+  }
+}

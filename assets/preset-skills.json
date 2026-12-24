@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "triggerMode": "overlay",
+  "inputMethod": "unicode",
+  "escDelayMs": 50,
+  "hotkeyEnabled": true,
+  "hotkeyModifiers": "Alt",
+  "hotkeyKey": "/",
+  "tooltipDelayMs": 180,
+  "hideOnNonDigitTyping": true,
+  "paused": false,
+  "matchRules": {
+    "processNames": [
+      "Antigravity",
+      "agy"
+    ],
+    "titleKeywords": [
+      "Antigravity"
+    ],
+    "requireTitleIfProcessMatches": false,
+    "boundProcessExact": "",
+    "boundTitleContains": ""
+  },
+  "anchor": {
+    "anchor": "bottomCenter",
+    "offsetX": 0,
+    "offsetY": 112,
+    "panelWidth": 760
+  },
+  "quickSlots": [
+    "compact",
+    "btw",
+    "plan",
+    "goal",
+    "browser",
+    "learn",
+    "",
+    "",
+    ""
+  ],
+  "skills": [
+    {
+      "id": "compact",
+      "name": "compact",
+      "description": "立即压缩当前会话（总结历史内容以释放上下文窗口）。",
+      "icon": "chevrons-down-up"
+    },
+    {
+      "id": "btw",
+      "name": "btw",
+      "description": "临时发起支线提问（默认预置项，可在编辑页修改说明）。",
+      "icon": "git-branch"
+    },
+    {
+      "id": "plan",
+      "name": "plan",
+      "description": "执行任务前先制定详细计划。",
+      "icon": "clipboard-list"
+    },
+    {
+      "id": "goal",
+      "name": "goal",
+      "description": "持续执行，直到指定目标完全达成。",
+      "icon": "timer"
+    },
+    {
+      "id": "browser",
+      "name": "browser",
+      "description": "调用浏览器智能体处理网页任务。",
+      "icon": "globe"
+    },
+    {
+      "id": "learn",
+      "name": "learn",
+      "description": "复盘近期的成功经验或修正，沉淀为可复用的技能或规则。",
+      "icon": "lightbulb"
+    },
+    {
+      "id": "schedule",
+      "name": "schedule",
+      "description": "按周期计划或一次性定时执行指令。",
+      "icon": "clock"
+    },
+    {
+      "id": "grill-me",
+      "name": "grill-me",
+      "description": "通过交互式问答对齐方案细节。",
+      "icon": "message-square-text"
+    },
+    {
+      "id": "teamwork",
+      "name": "teamwork",
+      "description": "调用多智能体协作团队自主完成大型项目。",
+      "icon": "network"
+    }
+  ]
+}
