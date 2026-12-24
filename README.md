@@ -1,5 +1,9 @@
 # 反重力技能面板（agy-skill-deck）
 
+[![CI](https://github.com/LuHong520/agy-skill-deck/actions/workflows/test.yml/badge.svg)](https://github.com/LuHong520/agy-skill-deck/actions/workflows/test.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/LuHong520/agy-skill-deck)](https://github.com/LuHong520/agy-skill-deck/releases)
+
 给 Antigravity 的 `/` Skill 菜单套一层更顺手的图块面板：常用命令固定成 `1`–`9` 槽位（长名称适度截断 + 单行横滑），其余 Skill 横滑浏览；支持独立 Tooltip、深浅色主题自适应、拖拽排序、键盘浏览、内置中文说明兜底、就地编辑、偏好持久化与热重载。
 
 > 这是**非官方**的渲染页注入方案，不是 Antigravity 官方插件接口的一部分。宿主界面改版可能使其失效；失效时本插件会自动退回原生竖排菜单，不会修改 Antigravity 安装目录，也不影响原生菜单继续使用。

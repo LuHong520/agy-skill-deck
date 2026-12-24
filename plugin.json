@@ -1,11 +1,11 @@
 {
   "name": "agy-skill-deck",
   "displayName": "反重力技能面板",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "以图块面板覆盖原生 / Skill 菜单：1–9 快捷槽位、横滑浏览、独立 Tooltip、应用内编辑与偏好持久化。非官方页面注入方案，宿主改版时自动退回原生菜单。",
   "logo": "assets/logo.svg",
   "author": {
-    "name": "local-user"
+    "name": "LuHong520"
   },
   "keywords": [
     "skill",

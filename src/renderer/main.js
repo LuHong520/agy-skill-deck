@@ -12,7 +12,7 @@ import {
 import { iconSvg, uiIconSvg, ICON_SET, ICON_ENTRIES } from './icons.js';
 import { TooltipController } from './tooltip.js';
 
-const ENGINE_VERSION = '0.1.0';
+const ENGINE_VERSION = '0.1.1';
 const HOST_ID = 'agy-skill-deck-root';
 const PANEL_GAP = 8;
 const PAGE_STEP = 190;
@@ -437,6 +437,33 @@ class SkillDeckRuntime {
   // 原生菜单探测与覆盖生命周期
   // -------------------------------------------------------------------------
 
+  readTextBeforeCaret(editor) {
+    try {
+      const sel = window.getSelection();
+      if (sel && sel.rangeCount > 0) {
+        const range = sel.getRangeAt(0);
+        if (editor.contains(range.endContainer)) {
+          // 优先读取当前块级元素内光标之前的文本，兼容在已有内容前/中间插入 "/" 以及多段 <p> 场景。
+          let node = range.endContainer.nodeType === 1 ? range.endContainer : range.endContainer.parentElement;
+          let block = editor;
+          while (node && node !== editor) {
+            const display = getComputedStyle(node).display;
+            if (display === 'block' || display === 'flex' || display === 'list-item') {
+              block = node;
+              break;
+            }
+            node = node.parentElement;
+          }
+          const prefix = range.cloneRange();
+          prefix.selectNodeContents(block);
+          prefix.setEnd(range.endContainer, range.endOffset);
+          return String(prefix.toString() ?? '').replace(/\r\n?/g, '\n');
+        }
+      }
+    } catch {}
+    return String(editor.innerText ?? editor.textContent ?? '').replace(/\r\n?/g, '\n');
+  }
+
   readNativeContext() {
     const editors = [...document.querySelectorAll('[contenteditable="true"][role="combobox"]')]
       .filter((el) => !this.host?.contains(el) && this.isElementLaidOut(el));
@@ -460,7 +487,7 @@ class SkillDeckRuntime {
       }
     }
     if (!menu || !box || !chosen) return null;
-    const text = String(chosen.innerText ?? chosen.textContent ?? '').replace(/\r\n?/g, '\n');
+    const text = this.readTextBeforeCaret(chosen);
     return { editor: chosen, anchor: box, menu, text };
   }
 
