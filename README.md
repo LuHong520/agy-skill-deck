@@ -68,7 +68,7 @@
 ## 安装与开发
 
 ```powershell
-git clone <your-repo-url> agy-skill-deck
+git clone https://github.com/LuHong520/agy-skill-deck.git agy-skill-deck
 cd agy-skill-deck
 npm install            # 仅开发依赖 esbuild
 npm run build          # 生成 dist/renderer.js
