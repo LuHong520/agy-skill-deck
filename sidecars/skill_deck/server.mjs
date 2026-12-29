@@ -9,6 +9,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { loadAssets } from './lib/assets.mjs';
 import { loadPreferences, savePreferences } from './lib/settings.mjs';
+import { scanPluginSources } from './lib/plugin-sources.mjs';
 import { readDevToolsPort, listPageTargets, isCandidateRendererTarget, connectTarget } from './lib/cdp.mjs';
 import { buildInjectionSource } from './lib/injection.mjs';
 import { createLogger } from './lib/runtime-log.mjs';
@@ -28,6 +29,7 @@ const logger = createLogger(DATA_DIR);
 
 const SCAN_INTERVAL_MS = 1000;
 const HEARTBEAT_INTERVAL_MS = 1000;
+const PLUGIN_SCAN_INTERVAL_MS = 3000;
 const MAX_BODY_BYTES = 256 * 1024;
 
 function portFileCandidates() {
@@ -45,6 +47,8 @@ function portFileCandidates() {
 
 let assets;
 let preferences;
+let pluginSources = { version: '', builtinIds: [], plugins: {}, skillToPlugin: {} };
+let lastPluginScanAt = 0;
 let rendererBundle;
 let rendererHash = '';
 let configPort = 0;
@@ -152,6 +156,30 @@ async function broadcastPreferences(next) {
   }));
 }
 
+async function broadcastPluginSources(next) {
+  const expression = `globalThis.__agySkillDeck?.applyPluginSources?.(${JSON.stringify(next)});`;
+  await Promise.all([...clients.values()].map(async (ctx) => {
+    if (!ctx.client || ctx.status !== 'attached') return;
+    try { await ctx.client.send('Runtime.evaluate', { expression, returnByValue: true }, 3000); } catch {}
+  }));
+}
+
+function checkPluginSourcesRefresh() {
+  const now = Date.now();
+  if (now - lastPluginScanAt < PLUGIN_SCAN_INTERVAL_MS) return;
+  lastPluginScanAt = now;
+  try {
+    const next = scanPluginSources();
+    if (next.version !== pluginSources.version) {
+      pluginSources = next;
+      logger.info(`检测到插件来源变化（${next.version}）：已识别 ${Object.keys(next.plugins).length} 个插件、${Object.keys(next.skillToPlugin).length} 个技能、${next.builtinIds.length} 个自带项`);
+      void broadcastPluginSources(next);
+    }
+  } catch (error) {
+    logger.warn(`刷新插件来源失败: ${safeError(error)}`, { dedupeMs: 15000 });
+  }
+}
+
 async function handleHttp(req, res) {
   const url = new URL(req.url || '/', 'http://127.0.0.1');
   if (req.method === 'OPTIONS') {
@@ -175,7 +203,7 @@ async function handleHttp(req, res) {
     return;
   }
   if (req.method === 'GET' && url.pathname === '/state') {
-    sendJson(req, res, 200, { ok: true, preferences, targets: [...clients.keys()] });
+    sendJson(req, res, 200, { ok: true, preferences, pluginSources, targets: [...clients.keys()] });
     return;
   }
   if (req.method === 'POST' && url.pathname === '/preferences') {
@@ -187,7 +215,7 @@ async function handleHttp(req, res) {
         validIconNames: assets.validIconNames,
       });
       preferences = saved;
-      logger.info(`偏好已保存: 槽位 ${saved.quickSlots.filter(Boolean).length} 个，图标覆盖 ${Object.keys(saved.iconOverrides).length} 个，说明覆盖 ${Object.keys(saved.descriptionOverrides).length} 个`);
+      logger.info(`偏好已保存: 槽位 ${saved.quickSlots.filter(Boolean).length} 个，图标覆盖 ${Object.keys(saved.iconOverrides).length} 个，说明覆盖 ${Object.keys(saved.descriptionOverrides).length} 个，自定义分组 ${saved.customGroups.length} 个`);
       void broadcastPreferences(saved);
       sendJson(req, res, 200, { ok: true, preferences: saved });
     } catch (error) {
@@ -209,6 +237,7 @@ function buildBoot() {
     port: configPort,
     token,
     preferences,
+    pluginSources,
     tooltipDelayMs: Number(assets.preset.tooltipDelayMs) || 180,
   };
 }
@@ -340,6 +369,7 @@ async function scanTargets() {
   scanBusy = true;
   try {
     await checkRendererHotReload();
+    checkPluginSourcesRefresh();
     let info = null;
     for (const file of portFileCandidates()) {
       info = readDevToolsPort(file);
@@ -448,6 +478,8 @@ async function main() {
     logger,
   });
   preferences = loaded.preferences;
+  pluginSources = scanPluginSources();
+  lastPluginScanAt = Date.now();
   rendererBundle = fs.readFileSync(path.join(PLUGIN_ROOT, 'dist', 'renderer.js'), 'utf8');
   if (!rendererBundle.trim()) throw new Error('dist/renderer.js 为空，请先运行构建');
   rendererHash = computeHash(rendererBundle);
