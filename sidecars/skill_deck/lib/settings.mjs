@@ -7,8 +7,13 @@ export const SCHEMA_VERSION = 1;
 export const SLOT_COUNT = 9;
 export const VALID_THEMES = Object.freeze(['auto', 'light', 'dark']);
 const MAX_ID_LENGTH = 96;
+const MAX_ORDER_KEY_LENGTH = 120;
 const MAX_DESCRIPTION_LENGTH = 240;
 const MAX_OVERRIDES = 500;
+const MAX_GROUPS = 100;
+const MAX_GROUP_NAME_LENGTH = 40;
+const MAX_GROUP_SKILLS = 200;
+const MAX_DECK_ORDER = 600;
 
 function isRecord(value) {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -18,12 +23,17 @@ function clone(value) {
   return JSON.parse(JSON.stringify(value));
 }
 
-function cleanId(value) {
+function cleanId(value, maxLen = MAX_ID_LENGTH) {
   if (typeof value !== 'string') return '';
   const id = value.trim();
-  if (!id || id.length > MAX_ID_LENGTH) return '';
+  if (!id || id.length > maxLen) return '';
   if (/[\u0000-\u001f\u007f]/.test(id)) return '';
   return id;
+}
+
+function cleanGroupName(value) {
+  if (typeof value !== 'string') return '';
+  return value.replace(/\r?\n/g, ' ').trim().slice(0, MAX_GROUP_NAME_LENGTH);
 }
 
 export function createDefaultPreferences(preset) {
@@ -38,6 +48,9 @@ export function createDefaultPreferences(preset) {
     pinned: [],
     theme: 'auto',
     usage: {},
+    customGroups: [],
+    pluginGroupOverrides: {},
+    deckOrder: [],
   };
 }
 
@@ -120,6 +133,71 @@ export function sanitizePreferences(input, { preset, validIconNames } = {}) {
       }
     }
   }
+
+  if (Array.isArray(source.customGroups)) {
+    const seenGroupIds = new Set();
+    const groups = [];
+    for (const rawGroup of source.customGroups) {
+      if (groups.length >= MAX_GROUPS) break;
+      if (!isRecord(rawGroup)) continue;
+      const id = cleanId(rawGroup.id);
+      if (!id || !id.startsWith('custom:') || seenGroupIds.has(id)) continue;
+      const name = cleanGroupName(rawGroup.name);
+      if (!name) continue;
+      seenGroupIds.add(id);
+      const icon = typeof rawGroup.icon === 'string' && validIconNames?.has(rawGroup.icon)
+        ? rawGroup.icon
+        : 'layers';
+      const seenSkills = new Set();
+      const skills = [];
+      if (Array.isArray(rawGroup.skills)) {
+        for (const rawSkillId of rawGroup.skills) {
+          if (skills.length >= MAX_GROUP_SKILLS) break;
+          const sid = cleanId(rawSkillId);
+          if (!sid || seenSkills.has(sid)) continue;
+          seenSkills.add(sid);
+          skills.push(sid);
+        }
+      }
+      groups.push({ id, name, icon, skills });
+    }
+    result.customGroups = groups;
+  }
+
+  if (isRecord(source.pluginGroupOverrides)) {
+    let count = 0;
+    for (const [key, value] of Object.entries(source.pluginGroupOverrides)) {
+      if (count >= MAX_OVERRIDES) break;
+      const id = cleanId(key);
+      if (!id || !id.startsWith('plugin:') || !isRecord(value)) continue;
+      const entry = {};
+      if (typeof value.name === 'string') {
+        const name = cleanGroupName(value.name);
+        if (name) entry.name = name;
+      }
+      if (typeof value.icon === 'string' && validIconNames?.has(value.icon)) {
+        entry.icon = value.icon;
+      }
+      if (Object.keys(entry).length > 0) {
+        result.pluginGroupOverrides[id] = entry;
+        count++;
+      }
+    }
+  }
+
+  if (Array.isArray(source.deckOrder)) {
+    const seenOrder = new Set();
+    const order = [];
+    for (const rawKey of source.deckOrder) {
+      if (order.length >= MAX_DECK_ORDER) break;
+      const key = cleanId(rawKey, MAX_ORDER_KEY_LENGTH);
+      if (!key || !/^(skill|group):.+/.test(key) || seenOrder.has(key)) continue;
+      seenOrder.add(key);
+      order.push(key);
+    }
+    result.deckOrder = order;
+  }
+
   return result;
 }
 
