@@ -24,7 +24,7 @@ var __agySkillDeckBundle = (() => {
   });
 
   // src/renderer/styles.css
-  var styles_default = '/* 默认浅色 + data-theme="dark" 深色变量；所有样式位于注入宿主的 Shadow Root 内。 */\n\n.asd-panel,\n.asd-tooltip {\n  --asd-bg: #FFFFFF;\n  --asd-surface: #F9FAFB;\n  --asd-border: #E5E7EB;\n  --asd-border-strong: #D1D5DB;\n  --asd-focus: #9CA3AF;\n  --asd-text: #1F2937;\n  --asd-text-strong: #111827;\n  --asd-text-icon: #374151;\n  --asd-text-muted: #6B7280;\n  --asd-text-subtle: #9CA3AF;\n  --asd-hover: #F3F4F6;\n  --asd-active: #E9EBEE;\n  --asd-divider: #ECEEF0;\n  --asd-disabled: #C4C9D0;\n  --asd-disabled-border: #F0F1F3;\n  --asd-scrollbar-track: #F0F1F3;\n  --asd-scrollbar-thumb: #D1D5DB;\n  --asd-fade-rgb: 255, 255, 255;\n  --asd-shadow: 0 2px 16px rgba(0, 0, 0, 0.08);\n  --asd-shadow-tip: 0 4px 16px rgba(0, 0, 0, 0.08);\n  --asd-error: #B42318;\n  --asd-warn-border: #D97706;\n  --asd-warn-bg: #FFFBEB;\n  --asd-warn-text: #92400E;\n  box-sizing: border-box;\n  font-family: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;\n  text-align: left;\n  -webkit-font-smoothing: antialiased;\n}\n\n.asd-panel[data-theme="dark"],\n.asd-tooltip[data-theme="dark"] {\n  --asd-bg: #1E1F24;\n  --asd-surface: #262830;\n  --asd-border: #333640;\n  --asd-border-strong: #454957;\n  --asd-focus: #6B7280;\n  --asd-text: #E5E7EB;\n  --asd-text-strong: #F9FAFB;\n  --asd-text-icon: #D1D5DB;\n  --asd-text-muted: #9CA3AF;\n  --asd-text-subtle: #6B7280;\n  --asd-hover: #2C2F39;\n  --asd-active: #373B47;\n  --asd-divider: #2D303A;\n  --asd-disabled: #555966;\n  --asd-disabled-border: #2B2E38;\n  --asd-scrollbar-track: #292C35;\n  --asd-scrollbar-thumb: #4B5060;\n  --asd-fade-rgb: 30, 31, 36;\n  --asd-shadow: 0 4px 20px rgba(0, 0, 0, 0.42);\n  --asd-shadow-tip: 0 6px 20px rgba(0, 0, 0, 0.48);\n  --asd-error: #F97066;\n  --asd-warn-border: #B45309;\n  --asd-warn-bg: #2D2315;\n  --asd-warn-text: #FCD34D;\n}\n\n@keyframes asd-enter {\n  from { opacity: 0; transform: translateY(4px); }\n  to { opacity: 1; transform: translateY(0); }\n}\n\n.asd-panel *,\n.asd-panel *::before,\n.asd-panel *::after,\n.asd-tooltip *,\n.asd-tooltip *::before,\n.asd-tooltip *::after {\n  box-sizing: border-box;\n}\n\n.asd-panel {\n  position: fixed;\n  left: 0;\n  top: 0;\n  width: 760px;\n  max-width: calc(100vw - 16px);\n  padding: 14px 11px 14px 10px;\n  background: var(--asd-bg);\n  border: 1px solid var(--asd-border);\n  border-radius: 12px;\n  box-shadow: var(--asd-shadow);\n  color: var(--asd-text);\n  font-size: 13px;\n  line-height: 1.35;\n  pointer-events: auto;\n  user-select: none;\n  -webkit-user-select: none;\n  animation: asd-enter 0.12s ease-out;\n}\n\n.asd-panel :where(button) {\n  appearance: none;\n  -webkit-appearance: none;\n  margin: 0;\n  padding: 0;\n  border: 0;\n  background: none;\n  color: inherit;\n  font: inherit;\n  line-height: 1;\n  text-align: inherit;\n  cursor: pointer;\n}\n\n.asd-panel :where(button:disabled) {\n  cursor: default;\n}\n\n.asd-panel :where(button:focus-visible),\n.asd-panel :where(input:focus-visible),\n.asd-panel :where(textarea:focus-visible) {\n  outline: 2px solid var(--asd-focus);\n  outline-offset: 1px;\n}\n\n.asd-panel :where(input, textarea) {\n  appearance: none;\n  -webkit-appearance: none;\n  font-family: inherit;\n  margin: 0;\n}\n\n.asd-panel :where(svg) {\n  display: block;\n  flex: none;\n}\n\n.asd-panel [hidden],\n.asd-tooltip[hidden],\n.asd-tooltip-desc[hidden] {\n  display: none !important;\n}\n\n/* ---------- 顶部栏 ---------- */\n.asd-header {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  height: 28px;\n}\n\n.asd-edit-btn,\n.asd-header-btn {\n  height: 28px;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 6px;\n  padding: 0 9px 0 8px;\n  border: 1px solid var(--asd-border);\n  border-radius: 7px;\n  background: var(--asd-bg);\n  color: var(--asd-text-icon);\n  font-size: 13px;\n  line-height: 1;\n  white-space: nowrap;\n  transition: background-color 0.12s ease;\n}\n\n.asd-edit-btn:hover,\n.asd-header-btn:hover:not(:disabled) {\n  background: var(--asd-hover);\n}\n\n.asd-edit-btn:active,\n.asd-header-btn:active:not(:disabled) {\n  background: var(--asd-active);\n}\n\n.asd-header-btn .asd-btn-icon,\n.asd-edit-btn .asd-btn-icon {\n  width: 14px;\n  height: 14px;\n  display: inline-flex;\n  color: var(--asd-text-icon);\n  flex: none;\n}\n\n.asd-header-btn.is-primary {\n  border-color: var(--asd-border-strong);\n  color: var(--asd-text-strong);\n  font-weight: 600;\n}\n\n.asd-header-btn:disabled {\n  opacity: 0.55;\n}\n\n.asd-header-left {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  min-width: 0;\n}\n\n.asd-deck-tabs {\n  display: inline-flex;\n  align-items: center;\n  gap: 2px;\n  padding: 2px;\n  border: 1px solid var(--asd-border);\n  border-radius: 7px;\n  background: var(--asd-surface);\n}\n\n.asd-tab-btn {\n  height: 22px;\n  padding: 0 8px;\n  border-radius: 5px;\n  color: var(--asd-text-muted);\n  font-size: 11.5px;\n  line-height: 1;\n  white-space: nowrap;\n  transition: background-color 0.12s ease, color 0.12s ease;\n}\n\n.asd-tab-btn:hover:not(:disabled) {\n  color: var(--asd-text);\n  background: var(--asd-hover);\n}\n\n.asd-tab-btn.is-active {\n  background: var(--asd-bg);\n  color: var(--asd-text-strong);\n  font-weight: 600;\n  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);\n}\n\n.asd-tab-btn:disabled {\n  opacity: 0.42;\n}\n\n.asd-hint {\n  color: var(--asd-text-subtle);\n  font-size: 12px;\n  line-height: 1;\n  letter-spacing: 0.1px;\n  white-space: nowrap;\n  padding-right: 1px;\n}\n\n.asd-header-right {\n  display: flex;\n  align-items: center;\n  gap: 9px;\n  min-width: 0;\n}\n\n.asd-edit-status {\n  color: var(--asd-text-subtle);\n  font-size: 12px;\n  line-height: 1;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  max-width: 280px;\n}\n\n.asd-edit-status[data-kind="error"] { color: var(--asd-error); }\n.asd-edit-status[data-kind="busy"] { color: var(--asd-text-muted); }\n.asd-edit-status[data-kind="ok"] { color: var(--asd-text-muted); }\n\n.asd-divider {\n  height: 1px;\n  margin: 10px 0;\n  background: var(--asd-divider);\n}\n\n/* ---------- 1–9 紧凑槽位 ---------- */\n.asd-slots-region {\n  position: relative;\n  min-width: 0;\n}\n\n.asd-slots {\n  display: flex;\n  flex-wrap: nowrap;\n  align-items: flex-start;\n  gap: 7px;\n  min-width: 0;\n  overflow-x: auto;\n  overflow-y: hidden;\n  scrollbar-width: none;\n  -ms-overflow-style: none;\n  overscroll-behavior: contain;\n}\n\n.asd-slots::-webkit-scrollbar,\n.asd-edit-slots::-webkit-scrollbar {\n  display: none;\n  width: 0;\n  height: 0;\n}\n\n.asd-slots-region .asd-fade {\n  width: 42px;\n}\n\n.asd-slots-region .asd-scrollbar {\n  margin-top: 5px;\n}\n\n.asd-slot-wrap {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  gap: 4px;\n  flex: 0 0 auto;\n  min-width: 32px;\n}\n\n.asd-chip {\n  height: 33px;\n  min-width: 32px;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 6px;\n  padding: 0 9px 0 8px;\n  border: 1px solid var(--asd-border);\n  border-radius: 8px;\n  background: var(--asd-bg);\n  color: var(--asd-text);\n  font-size: 12.5px;\n  line-height: 1;\n  white-space: nowrap;\n  transition: background-color 0.12s ease, border-color 0.12s ease;\n}\n\n.asd-chip:hover {\n  background: var(--asd-hover);\n}\n\n.asd-chip:active {\n  background: var(--asd-active);\n}\n\n.asd-chip-icon {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 14px;\n  height: 14px;\n  color: var(--asd-text-icon);\n  flex: none;\n  line-height: 0;\n}\n\n.asd-chip-label {\n  display: inline-block;\n  max-width: 128px;\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  line-height: 16px;\n}\n\n.asd-chip-empty {\n  width: 32px;\n  min-width: 32px;\n  padding: 0;\n  border: 1px dashed var(--asd-border-strong);\n  color: var(--asd-text-subtle);\n  background: var(--asd-bg);\n}\n\n.asd-chip-empty .asd-chip-plus {\n  display: inline-flex;\n  width: 12px;\n  height: 12px;\n  color: var(--asd-text-subtle);\n  line-height: 0;\n}\n\n.asd-chip-empty:hover {\n  background: var(--asd-hover);\n}\n\n.asd-chip-empty:active {\n  background: var(--asd-active);\n}\n\n.asd-chip-missing {\n  border: 1px dashed var(--asd-warn-border);\n  background: var(--asd-warn-bg);\n  color: var(--asd-warn-text);\n}\n\n.asd-slot-number {\n  display: block;\n  height: 11px;\n  color: var(--asd-text-subtle);\n  font-family: Consolas, ui-monospace, monospace;\n  font-size: 11px;\n  line-height: 11px;\n  text-align: center;\n}\n\n/* ---------- 横滑大图块 ---------- */\n.asd-deck {\n  position: relative;\n  min-width: 0;\n}\n\n.asd-scroll-clip {\n  position: relative;\n  min-width: 0;\n}\n\n.asd-scroller {\n  display: flex;\n  align-items: stretch;\n  gap: 10px;\n  overflow-x: auto;\n  overflow-y: hidden;\n  scrollbar-width: none;\n  -ms-overflow-style: none;\n  overscroll-behavior: contain;\n}\n\n.asd-scroller::-webkit-scrollbar {\n  display: none;\n  width: 0;\n  height: 0;\n}\n\n.asd-card {\n  flex: 0 0 142px;\n  width: 142px;\n  min-width: 142px;\n  height: 68px;\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  gap: 5px;\n  padding: 0 8px;\n  border: 1px solid var(--asd-border);\n  border-radius: 9px;\n  background: var(--asd-bg);\n  color: var(--asd-text);\n  transition: background-color 0.12s ease, border-color 0.12s ease;\n}\n\n.asd-card:hover {\n  background: var(--asd-hover);\n}\n\n.asd-card:active {\n  background: var(--asd-active);\n}\n\n.asd-card.is-kb-active {\n  background: var(--asd-hover);\n  border-color: var(--asd-focus);\n  box-shadow: inset 0 0 0 1px var(--asd-focus);\n}\n\n.asd-card-icon {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 19px;\n  height: 19px;\n  color: var(--asd-text-icon);\n  line-height: 0;\n  flex: none;\n}\n\n.asd-card-name {\n  display: block;\n  max-width: 100%;\n  color: var(--asd-text);\n  font-size: 13px;\n  line-height: 17px;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n\n.asd-deck-empty {\n  height: 68px;\n  width: 100%;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  border: 1px dashed var(--asd-border);\n  border-radius: 9px;\n  color: var(--asd-text-subtle);\n  font-size: 12px;\n}\n\n/* 仅在对应方向有溢出内容时显示；属于功能性遮罩，不是装饰渐变。 */\n.asd-fade {\n  position: absolute;\n  top: 0;\n  bottom: 0;\n  z-index: 2;\n  width: 54px;\n  display: flex;\n  align-items: center;\n  color: var(--asd-text-icon);\n}\n\n.asd-fade-right {\n  right: 0;\n  justify-content: flex-end;\n  padding-right: 5px;\n  border-radius: 0 9px 9px 0;\n  background: linear-gradient(to right, rgba(var(--asd-fade-rgb), 0) 0%, rgba(var(--asd-fade-rgb), 0.9) 52%, rgb(var(--asd-fade-rgb)) 100%);\n}\n\n.asd-fade-left {\n  left: 0;\n  justify-content: flex-start;\n  padding-left: 5px;\n  border-radius: 9px 0 0 9px;\n  background: linear-gradient(to left, rgba(var(--asd-fade-rgb), 0) 0%, rgba(var(--asd-fade-rgb), 0.9) 52%, rgb(var(--asd-fade-rgb)) 100%);\n}\n\n.asd-fade:hover {\n  color: var(--asd-text-strong);\n}\n\n.asd-fade-icon {\n  display: inline-flex;\n  width: 14px;\n  height: 14px;\n  line-height: 0;\n}\n\n.asd-scrollbar {\n  position: relative;\n  height: 3.5px;\n  margin-top: 7px;\n  border-radius: 2px;\n  background: var(--asd-scrollbar-track);\n  overflow: hidden;\n}\n\n.asd-scroll-thumb {\n  position: absolute;\n  top: 0;\n  left: 0;\n  height: 100%;\n  min-width: 24px;\n  border-radius: 2px;\n  background: var(--asd-scrollbar-thumb);\n  will-change: transform;\n}\n\n/* ---------- 独立 Tooltip ---------- */\n.asd-tooltip {\n  position: fixed;\n  left: 0;\n  top: 0;\n  z-index: 2147483601;\n  width: max-content;\n  max-width: 300px;\n  padding: 8px 12px 9px;\n  background: var(--asd-bg);\n  border: 1px solid var(--asd-border);\n  border-radius: 8px;\n  box-shadow: var(--asd-shadow-tip);\n  color: var(--asd-text-icon);\n  pointer-events: none;\n  user-select: none;\n  -webkit-user-select: none;\n}\n\n.asd-tooltip-head {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n}\n\n.asd-tooltip-title {\n  color: var(--asd-text-strong);\n  font-size: 13px;\n  font-weight: 600;\n  line-height: 18px;\n}\n\n.asd-tooltip-meta {\n  flex: none;\n  padding: 0 5px;\n  border: 1px solid var(--asd-border);\n  border-radius: 4px;\n  background: var(--asd-surface);\n  color: var(--asd-text-muted);\n  font-family: Consolas, ui-monospace, monospace;\n  font-size: 10.5px;\n  line-height: 16px;\n  white-space: nowrap;\n}\n\n.asd-tooltip-desc {\n  margin-top: 2px;\n  color: var(--asd-text-muted);\n  font-size: 12px;\n  line-height: 17px;\n  white-space: normal;\n  overflow-wrap: anywhere;\n}\n\n.asd-tooltip-arrow {\n  position: absolute;\n  display: block;\n  width: 8px;\n  height: 8px;\n  background: var(--asd-bg);\n  transform: rotate(45deg);\n  pointer-events: none;\n}\n\n.asd-tooltip[data-side="right"] .asd-tooltip-arrow {\n  left: -5px;\n  border-left: 1px solid var(--asd-border);\n  border-bottom: 1px solid var(--asd-border);\n}\n\n.asd-tooltip[data-side="left"] .asd-tooltip-arrow {\n  right: -5px;\n  border-right: 1px solid var(--asd-border);\n  border-top: 1px solid var(--asd-border);\n}\n\n/* ---------- 编辑视图 ---------- */\n.asd-edit-slots {\n  display: flex;\n  flex-wrap: nowrap;\n  align-items: flex-start;\n  gap: 7px;\n  min-width: 0;\n  overflow-x: auto;\n  overflow-y: hidden;\n  scrollbar-width: none;\n  -ms-overflow-style: none;\n  overscroll-behavior: contain;\n}\n\n.asd-edit-slot-btn.is-selected {\n  background: var(--asd-hover);\n  border-color: var(--asd-focus);\n  box-shadow: inset 0 0 0 0.5px var(--asd-focus);\n}\n\n.asd-edit-slot-wrap.is-drag-over .asd-edit-slot-btn {\n  border-color: var(--asd-text-strong);\n  border-style: dashed;\n  background: var(--asd-hover);\n}\n\n.asd-edit-slot-wrap[draggable="true"] .asd-edit-slot-btn {\n  cursor: grab;\n}\n\n.asd-edit-slot-wrap[draggable="true"] .asd-edit-slot-btn:active {\n  cursor: grabbing;\n}\n\n.asd-edit-slot-changed {\n  box-shadow: 0 0 0 1px var(--asd-border-strong);\n}\n\n.asd-edit-slot-wrap.is-selected .asd-slot-number {\n  color: var(--asd-text-icon);\n  font-weight: 600;\n}\n\n.asd-slot-tools {\n  min-height: 24px;\n  margin-top: 8px;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n}\n\n.asd-slot-caption {\n  min-width: 0;\n  color: var(--asd-text-muted);\n  font-size: 12px;\n  line-height: 16px;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n\n.asd-slot-caption strong {\n  color: var(--asd-text-icon);\n  font-weight: 600;\n}\n\n.asd-slot-tool-buttons {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  flex: none;\n}\n\n.asd-mini-btn {\n  height: 24px;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 3px;\n  padding: 0 8px;\n  border: 1px solid var(--asd-border);\n  border-radius: 6px;\n  background: var(--asd-bg);\n  color: var(--asd-text-icon);\n  font-size: 11.5px;\n  line-height: 1;\n  white-space: nowrap;\n  transition: background-color 0.12s ease;\n}\n\n.asd-mini-btn:hover:not(:disabled) {\n  background: var(--asd-hover);\n}\n\n.asd-mini-btn:active:not(:disabled) {\n  background: var(--asd-active);\n}\n\n.asd-mini-btn .asd-mini-icon {\n  display: inline-flex;\n  width: 11px;\n  height: 11px;\n  line-height: 0;\n}\n\n.asd-mini-btn:disabled {\n  color: var(--asd-disabled);\n  border-color: var(--asd-disabled-border);\n}\n\n.asd-edit-toolbar {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  margin-bottom: 9px;\n}\n\n.asd-search-box {\n  flex: 1 1 auto;\n  min-width: 0;\n  height: 32px;\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  padding: 0 9px;\n  border: 1px solid var(--asd-border);\n  border-radius: 7px;\n  background: var(--asd-bg);\n}\n\n.asd-search-box:focus-within {\n  border-color: var(--asd-focus);\n}\n\n.asd-search-icon {\n  display: inline-flex;\n  width: 14px;\n  height: 14px;\n  color: var(--asd-text-subtle);\n  flex: none;\n  line-height: 0;\n}\n\n.asd-search-input {\n  flex: 1 1 auto;\n  min-width: 0;\n  height: 28px;\n  padding: 0;\n  border: 0;\n  outline: 0;\n  background: transparent;\n  color: var(--asd-text);\n  font-size: 12.5px;\n  line-height: normal;\n  user-select: text;\n  -webkit-user-select: text;\n}\n\n.asd-search-input::placeholder {\n  color: var(--asd-text-subtle);\n}\n\n.asd-count {\n  flex: none;\n  padding-right: 2px;\n  color: var(--asd-text-subtle);\n  font-size: 12px;\n  line-height: 1;\n  white-space: nowrap;\n}\n\n.asd-edit-body {\n  display: flex;\n  align-items: stretch;\n  gap: 10px;\n  height: 320px;\n}\n\n.asd-skill-list {\n  flex: 1 1 auto;\n  min-width: 0;\n  padding: 4px;\n  border: 1px solid var(--asd-border);\n  border-radius: 9px;\n  background: var(--asd-bg);\n  overflow-y: auto;\n  overflow-x: hidden;\n  scrollbar-width: thin;\n  scrollbar-color: var(--asd-scrollbar-thumb) transparent;\n}\n\n.asd-skill-list::-webkit-scrollbar,\n.asd-detail::-webkit-scrollbar {\n  width: 6px;\n  height: 6px;\n}\n\n.asd-skill-list::-webkit-scrollbar-thumb,\n.asd-detail::-webkit-scrollbar-thumb {\n  background: var(--asd-scrollbar-thumb);\n  border-radius: 3px;\n}\n\n.asd-skill-list::-webkit-scrollbar-track,\n.asd-detail::-webkit-scrollbar-track {\n  background: transparent;\n}\n\n.asd-skill-row {\n  width: 100%;\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  padding: 6px 7px;\n  border: 1px solid transparent;\n  border-radius: 7px;\n  background: var(--asd-bg);\n  color: var(--asd-text);\n  text-align: left;\n  transition: background-color 0.1s ease;\n}\n\n.asd-skill-row + .asd-skill-row {\n  margin-top: 1px;\n}\n\n.asd-skill-row:hover {\n  background: var(--asd-surface);\n}\n\n.asd-skill-row.is-selected {\n  background: var(--asd-hover);\n  border-color: var(--asd-border);\n}\n\n.asd-skill-row-icon {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 15px;\n  height: 15px;\n  color: var(--asd-text-icon);\n  flex: none;\n  line-height: 0;\n}\n\n.asd-skill-row-main {\n  flex: 1 1 auto;\n  min-width: 0;\n  display: flex;\n  flex-direction: column;\n  gap: 1px;\n}\n\n.asd-skill-row-name {\n  display: flex;\n  align-items: center;\n  gap: 4px;\n  min-width: 0;\n  color: var(--asd-text);\n  font-size: 12.5px;\n  line-height: 17px;\n}\n\n.asd-skill-name-text {\n  min-width: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.asd-skill-flag {\n  flex: none;\n  display: inline-block;\n  padding: 0 4px;\n  border: 1px solid var(--asd-border);\n  border-radius: 4px;\n  background: var(--asd-surface);\n  color: var(--asd-text-muted);\n  font-size: 10px;\n  font-weight: 400;\n  line-height: 14px;\n  white-space: nowrap;\n}\n\n.asd-skill-row-desc {\n  display: block;\n  min-width: 0;\n  color: var(--asd-text-muted);\n  font-size: 11.5px;\n  line-height: 15px;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n\n.asd-slot-badge {\n  flex: none;\n  min-width: 19px;\n  height: 19px;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  padding: 0 5px;\n  border: 1px solid var(--asd-border);\n  border-radius: 6px;\n  background: var(--asd-hover);\n  color: var(--asd-text-icon);\n  font-family: Consolas, ui-monospace, monospace;\n  font-size: 11px;\n  line-height: 1;\n}\n\n.asd-list-empty {\n  padding: 28px 8px;\n  color: var(--asd-text-subtle);\n  font-size: 12px;\n  line-height: 18px;\n  text-align: center;\n}\n\n.asd-detail {\n  flex: 0 0 322px;\n  width: 322px;\n  min-width: 0;\n  padding: 9px 10px 10px;\n  border: 1px solid var(--asd-border);\n  border-radius: 9px;\n  background: var(--asd-bg);\n  overflow-y: auto;\n  overflow-x: hidden;\n  scrollbar-width: thin;\n  scrollbar-color: var(--asd-scrollbar-thumb) transparent;\n}\n\n.asd-detail-empty {\n  width: 100%;\n  height: 100%;\n  min-height: 120px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  padding: 16px;\n  color: var(--asd-text-subtle);\n  font-size: 12px;\n  line-height: 18px;\n  text-align: center;\n}\n\n.asd-detail-head {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  min-width: 0;\n  min-height: 18px;\n  margin-bottom: 8px;\n}\n\n.asd-detail-icon {\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 16px;\n  height: 16px;\n  color: var(--asd-text-icon);\n  flex: none;\n  line-height: 0;\n}\n\n.asd-detail-name {\n  min-width: 0;\n  color: var(--asd-text-strong);\n  font-size: 13px;\n  font-weight: 600;\n  line-height: 18px;\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n\n.asd-detail-bound {\n  flex: none;\n  margin-left: auto;\n  padding: 1px 6px;\n  border: 1px solid var(--asd-border);\n  border-radius: 5px;\n  background: var(--asd-surface);\n  color: var(--asd-text-muted);\n  font-size: 11px;\n  line-height: 15px;\n  white-space: nowrap;\n}\n\n.asd-detail-label-row {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 8px;\n  min-height: 16px;\n  margin-bottom: 4px;\n}\n\n.asd-detail-label-group {\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n}\n\n.asd-detail-label {\n  color: var(--asd-text-muted);\n  font-size: 11.5px;\n  line-height: 16px;\n  white-space: nowrap;\n}\n\n.asd-desc-counter {\n  color: var(--asd-text-subtle);\n  font-family: Consolas, ui-monospace, monospace;\n  font-size: 10.5px;\n  line-height: 16px;\n}\n\n.asd-text-btn {\n  padding: 0;\n  border: 0;\n  background: none;\n  color: var(--asd-text-muted);\n  font-size: 11px;\n  line-height: 16px;\n  white-space: nowrap;\n  text-decoration: underline;\n  text-underline-offset: 2px;\n  cursor: pointer;\n}\n\n.asd-text-btn:hover {\n  color: var(--asd-text-strong);\n}\n\n.asd-icon-grid {\n  display: grid;\n  grid-template-columns: repeat(6, 1fr);\n  gap: 4px;\n  margin-bottom: 8px;\n}\n\n.asd-icon-btn {\n  height: 26px;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  border: 1px solid transparent;\n  border-radius: 6px;\n  background: var(--asd-bg);\n  color: var(--asd-text-icon);\n  cursor: pointer;\n  transition: background-color 0.1s ease;\n}\n\n.asd-icon-btn:hover {\n  background: var(--asd-hover);\n}\n\n.asd-icon-btn.is-selected {\n  background: var(--asd-hover);\n  border-color: var(--asd-focus);\n}\n\n.asd-icon-btn svg {\n  display: block;\n}\n\n.asd-desc-input {\n  display: block;\n  width: 100%;\n  height: 48px;\n  padding: 4px 6px;\n  border: 1px solid var(--asd-border);\n  border-radius: 6px;\n  background: var(--asd-bg);\n  color: var(--asd-text-icon);\n  font-size: 12px;\n  line-height: 17px;\n  resize: none;\n  overflow-y: auto;\n  outline: none;\n  user-select: text;\n  -webkit-user-select: text;\n}\n\n.asd-desc-input:focus {\n  border-color: var(--asd-focus);\n}\n\n.asd-desc-input::placeholder {\n  color: var(--asd-text-subtle);\n}\n\n.asd-detail-actions {\n  display: flex;\n  align-items: center;\n  gap: 6px;\n  margin-top: 8px;\n}\n\n.asd-bind-btn {\n  flex: 1 1 auto;\n  height: 28px;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  gap: 5px;\n  padding: 0 8px;\n  border: 1px solid var(--asd-border-strong);\n  border-radius: 7px;\n  background: var(--asd-surface);\n  color: var(--asd-text-strong);\n  font-size: 12px;\n  font-weight: 600;\n  line-height: 1;\n  white-space: nowrap;\n  transition: background-color 0.12s ease;\n}\n\n.asd-bind-btn:hover:not(:disabled) {\n  background: var(--asd-hover);\n}\n\n.asd-bind-btn:active:not(:disabled) {\n  background: var(--asd-active);\n}\n\n.asd-bind-btn:disabled {\n  opacity: 0.55;\n}\n\n.asd-detail-toggles {\n  display: flex;\n  align-items: center;\n  flex-wrap: wrap;\n  gap: 4px 12px;\n  margin-top: 7px;\n  color: var(--asd-text-muted);\n  font-size: 11.5px;\n  line-height: 16px;\n}\n\n.asd-check {\n  display: inline-flex;\n  align-items: center;\n  gap: 4px;\n  white-space: nowrap;\n  cursor: pointer;\n}\n\n.asd-check input[type="checkbox"] {\n  width: 12px;\n  height: 12px;\n  margin: 0;\n  accent-color: var(--asd-text-icon);\n  cursor: pointer;\n}\n\n.asd-edit-footer {\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 10px;\n  margin-top: 9px;\n  padding-top: 8px;\n  border-top: 1px solid var(--asd-divider);\n  color: var(--asd-text-subtle);\n  font-size: 11px;\n  line-height: 1;\n}\n\n.asd-footer-meta {\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}\n\n.asd-footer-actions {\n  display: inline-flex;\n  align-items: center;\n  gap: 10px;\n  flex: none;\n}\n\n.asd-toast {\n  position: fixed;\n  left: 50%;\n  bottom: 20px;\n  z-index: 2147483602;\n  padding: 6px 12px;\n  border: 1px solid var(--asd-border-strong);\n  border-radius: 999px;\n  background: var(--asd-bg);\n  color: var(--asd-text-strong);\n  box-shadow: var(--asd-shadow-tip);\n  font-family: "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif;\n  font-size: 12px;\n  line-height: 1.2;\n  transform: translateX(-50%);\n  pointer-events: none;\n  animation: asd-enter 0.14s ease-out;\n}\n\n/* 极轻的禁用/空槽反馈，不使用装饰性动画。 */\n@keyframes asd-nudge {\n  0%, 100% { transform: translateY(0); }\n  50% { transform: translateY(-1px); }\n}\n\n.asd-chip.asd-nudge {\n  animation: asd-nudge 0.18s ease;\n}\n\n@media (max-width: 680px) {\n  .asd-edit-body {\n    flex-direction: column;\n    height: auto;\n    max-height: 440px;\n  }\n  .asd-skill-list {\n    max-height: 160px;\n  }\n  .asd-detail {\n    flex: 0 0 auto;\n    width: 100%;\n  }\n  .asd-hint {\n    display: none;\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .asd-panel { animation: none; }\n  .asd-toast { animation: none; }\n  .asd-chip.asd-nudge { animation: none; }\n  .asd-panel * { transition: none !important; }\n}\n';
+  var styles_default = '/* 默认浅色 + data-theme="dark" 深色变量；所有样式位于注入宿主的 Shadow Root 内。 */\r\n\r\n.asd-panel,\r\n.asd-tooltip {\r\n  --asd-bg: #FFFFFF;\r\n  --asd-surface: #F9FAFB;\r\n  --asd-border: #E5E7EB;\r\n  --asd-border-strong: #D1D5DB;\r\n  --asd-focus: #9CA3AF;\r\n  --asd-text: #1F2937;\r\n  --asd-text-strong: #111827;\r\n  --asd-text-icon: #374151;\r\n  --asd-text-muted: #6B7280;\r\n  --asd-text-subtle: #9CA3AF;\r\n  --asd-hover: #F3F4F6;\r\n  --asd-active: #E9EBEE;\r\n  --asd-divider: #ECEEF0;\r\n  --asd-disabled: #C4C9D0;\r\n  --asd-disabled-border: #F0F1F3;\r\n  --asd-scrollbar-track: #F0F1F3;\r\n  --asd-scrollbar-thumb: #D1D5DB;\r\n  --asd-fade-rgb: 255, 255, 255;\r\n  --asd-shadow: 0 2px 16px rgba(0, 0, 0, 0.08);\r\n  --asd-shadow-tip: 0 4px 16px rgba(0, 0, 0, 0.08);\r\n  --asd-error: #B42318;\r\n  --asd-warn-border: #D97706;\r\n  --asd-warn-bg: #FFFBEB;\r\n  --asd-warn-text: #92400E;\r\n  box-sizing: border-box;\r\n  font-family: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;\r\n  text-align: left;\r\n  -webkit-font-smoothing: antialiased;\r\n}\r\n\r\n.asd-panel[data-theme="dark"],\r\n.asd-tooltip[data-theme="dark"] {\r\n  --asd-bg: #1E1F24;\r\n  --asd-surface: #262830;\r\n  --asd-border: #333640;\r\n  --asd-border-strong: #454957;\r\n  --asd-focus: #6B7280;\r\n  --asd-text: #E5E7EB;\r\n  --asd-text-strong: #F9FAFB;\r\n  --asd-text-icon: #D1D5DB;\r\n  --asd-text-muted: #9CA3AF;\r\n  --asd-text-subtle: #6B7280;\r\n  --asd-hover: #2C2F39;\r\n  --asd-active: #373B47;\r\n  --asd-divider: #2D303A;\r\n  --asd-disabled: #555966;\r\n  --asd-disabled-border: #2B2E38;\r\n  --asd-scrollbar-track: #292C35;\r\n  --asd-scrollbar-thumb: #4B5060;\r\n  --asd-fade-rgb: 30, 31, 36;\r\n  --asd-shadow: 0 4px 20px rgba(0, 0, 0, 0.42);\r\n  --asd-shadow-tip: 0 6px 20px rgba(0, 0, 0, 0.48);\r\n  --asd-error: #F97066;\r\n  --asd-warn-border: #B45309;\r\n  --asd-warn-bg: #2D2315;\r\n  --asd-warn-text: #FCD34D;\r\n}\r\n\r\n@keyframes asd-enter {\r\n  from { opacity: 0; transform: translateY(4px); }\r\n  to { opacity: 1; transform: translateY(0); }\r\n}\r\n\r\n.asd-panel *,\r\n.asd-panel *::before,\r\n.asd-panel *::after,\r\n.asd-tooltip *,\r\n.asd-tooltip *::before,\r\n.asd-tooltip *::after {\r\n  box-sizing: border-box;\r\n}\r\n\r\n.asd-panel {\r\n  position: fixed;\r\n  left: 0;\r\n  top: 0;\r\n  width: 760px;\r\n  max-width: calc(100vw - 16px);\r\n  padding: 14px 11px 14px 10px;\r\n  background: var(--asd-bg);\r\n  border: 1px solid var(--asd-border);\r\n  border-radius: 12px;\r\n  box-shadow: var(--asd-shadow);\r\n  color: var(--asd-text);\r\n  font-size: 13px;\r\n  line-height: 1.35;\r\n  pointer-events: auto;\r\n  user-select: none;\r\n  -webkit-user-select: none;\r\n  animation: asd-enter 0.12s ease-out;\r\n}\r\n\r\n.asd-panel :where(button) {\r\n  appearance: none;\r\n  -webkit-appearance: none;\r\n  margin: 0;\r\n  padding: 0;\r\n  border: 0;\r\n  background: none;\r\n  color: inherit;\r\n  font: inherit;\r\n  line-height: 1;\r\n  text-align: inherit;\r\n  cursor: pointer;\r\n}\r\n\r\n.asd-panel :where(button:disabled) {\r\n  cursor: default;\r\n}\r\n\r\n.asd-panel :where(button:focus-visible),\r\n.asd-panel :where(input:focus-visible),\r\n.asd-panel :where(textarea:focus-visible) {\r\n  outline: 2px solid var(--asd-focus);\r\n  outline-offset: 1px;\r\n}\r\n\r\n.asd-panel :where(input, textarea) {\r\n  appearance: none;\r\n  -webkit-appearance: none;\r\n  font-family: inherit;\r\n  margin: 0;\r\n}\r\n\r\n.asd-panel :where(svg) {\r\n  display: block;\r\n  flex: none;\r\n}\r\n\r\n.asd-panel [hidden],\r\n.asd-tooltip[hidden],\r\n.asd-tooltip-desc[hidden] {\r\n  display: none !important;\r\n}\r\n\r\n/* ---------- 顶部栏 ---------- */\r\n.asd-header {\r\n  display: flex;\r\n  align-items: center;\r\n  justify-content: space-between;\r\n  gap: 12px;\r\n  height: 28px;\r\n}\r\n\r\n.asd-edit-btn,\r\n.asd-header-btn {\r\n  height: 28px;\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  gap: 6px;\r\n  padding: 0 9px 0 8px;\r\n  border: 1px solid var(--asd-border);\r\n  border-radius: 7px;\r\n  background: var(--asd-bg);\r\n  color: var(--asd-text-icon);\r\n  font-size: 13px;\r\n  line-height: 1;\r\n  white-space: nowrap;\r\n  transition: background-color 0.12s ease;\r\n}\r\n\r\n.asd-edit-btn:hover,\r\n.asd-header-btn:hover:not(:disabled) {\r\n  background: var(--asd-hover);\r\n}\r\n\r\n.asd-edit-btn:active,\r\n.asd-header-btn:active:not(:disabled) {\r\n  background: var(--asd-active);\r\n}\r\n\r\n.asd-header-btn .asd-btn-icon,\r\n.asd-edit-btn .asd-btn-icon {\r\n  width: 14px;\r\n  height: 14px;\r\n  display: inline-flex;\r\n  color: var(--asd-text-icon);\r\n  flex: none;\r\n}\r\n\r\n.asd-header-btn.is-primary {\r\n  border-color: var(--asd-border-strong);\r\n  color: var(--asd-text-strong);\r\n  font-weight: 600;\r\n}\r\n\r\n.asd-header-btn:disabled {\r\n  opacity: 0.55;\r\n}\r\n\r\n.asd-header-left {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 8px;\r\n  min-width: 0;\r\n}\r\n\r\n.asd-deck-tabs {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  gap: 2px;\r\n  padding: 2px;\r\n  border: 1px solid var(--asd-border);\r\n  border-radius: 7px;\r\n  background: var(--asd-surface);\r\n}\r\n\r\n.asd-tab-btn {\r\n  height: 22px;\r\n  padding: 0 8px;\r\n  border-radius: 5px;\r\n  color: var(--asd-text-muted);\r\n  font-size: 11.5px;\r\n  line-height: 1;\r\n  white-space: nowrap;\r\n  transition: background-color 0.12s ease, color 0.12s ease;\r\n}\r\n\r\n.asd-tab-btn:hover:not(:disabled) {\r\n  color: var(--asd-text);\r\n  background: var(--asd-hover);\r\n}\r\n\r\n.asd-tab-btn.is-active {\r\n  background: var(--asd-bg);\r\n  color: var(--asd-text-strong);\r\n  font-weight: 600;\r\n  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);\r\n}\r\n\r\n.asd-tab-btn:disabled {\r\n  opacity: 0.42;\r\n}\r\n\r\n.asd-hint {\r\n  color: var(--asd-text-subtle);\r\n  font-size: 12px;\r\n  line-height: 1;\r\n  letter-spacing: 0.1px;\r\n  white-space: nowrap;\r\n  padding-right: 1px;\r\n}\r\n\r\n.asd-header-right {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 9px;\r\n  min-width: 0;\r\n}\r\n\r\n.asd-edit-status {\r\n  color: var(--asd-text-subtle);\r\n  font-size: 12px;\r\n  line-height: 1;\r\n  white-space: nowrap;\r\n  overflow: hidden;\r\n  text-overflow: ellipsis;\r\n  max-width: 280px;\r\n}\r\n\r\n.asd-edit-status[data-kind="error"] { color: var(--asd-error); }\r\n.asd-edit-status[data-kind="busy"] { color: var(--asd-text-muted); }\r\n.asd-edit-status[data-kind="ok"] { color: var(--asd-text-muted); }\r\n\r\n.asd-divider {\r\n  height: 1px;\r\n  margin: 10px 0;\r\n  background: var(--asd-divider);\r\n}\r\n\r\n/* ---------- 1–9 紧凑槽位 ---------- */\r\n.asd-slots-region {\r\n  position: relative;\r\n  min-width: 0;\r\n}\r\n\r\n.asd-slots {\r\n  display: flex;\r\n  flex-wrap: nowrap;\r\n  align-items: flex-start;\r\n  gap: 7px;\r\n  min-width: 0;\r\n  overflow-x: auto;\r\n  overflow-y: hidden;\r\n  scrollbar-width: none;\r\n  -ms-overflow-style: none;\r\n  overscroll-behavior: contain;\r\n}\r\n\r\n.asd-slots::-webkit-scrollbar,\r\n.asd-edit-slots::-webkit-scrollbar {\r\n  display: none;\r\n  width: 0;\r\n  height: 0;\r\n}\r\n\r\n.asd-slots-region .asd-fade {\r\n  width: 42px;\r\n}\r\n\r\n.asd-slots-region .asd-scrollbar {\r\n  margin-top: 5px;\r\n}\r\n\r\n.asd-slot-wrap {\r\n  display: flex;\r\n  flex-direction: column;\r\n  align-items: center;\r\n  gap: 4px;\r\n  flex: 0 0 auto;\r\n  min-width: 32px;\r\n}\r\n\r\n.asd-chip {\r\n  height: 33px;\r\n  min-width: 32px;\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  gap: 6px;\r\n  padding: 0 9px 0 8px;\r\n  border: 1px solid var(--asd-border);\r\n  border-radius: 8px;\r\n  background: var(--asd-bg);\r\n  color: var(--asd-text);\r\n  font-size: 12.5px;\r\n  line-height: 1;\r\n  white-space: nowrap;\r\n  transition: background-color 0.12s ease, border-color 0.12s ease;\r\n}\r\n\r\n.asd-chip:hover {\r\n  background: var(--asd-hover);\r\n}\r\n\r\n.asd-chip:active {\r\n  background: var(--asd-active);\r\n}\r\n\r\n.asd-chip-icon {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  width: 14px;\r\n  height: 14px;\r\n  color: var(--asd-text-icon);\r\n  flex: none;\r\n  line-height: 0;\r\n}\r\n\r\n.asd-chip-label {\r\n  display: inline-block;\r\n  max-width: 128px;\r\n  min-width: 0;\r\n  overflow: hidden;\r\n  text-overflow: ellipsis;\r\n  line-height: 16px;\r\n}\r\n\r\n.asd-chip-empty {\r\n  width: 32px;\r\n  min-width: 32px;\r\n  padding: 0;\r\n  border: 1px dashed var(--asd-border-strong);\r\n  color: var(--asd-text-subtle);\r\n  background: var(--asd-bg);\r\n}\r\n\r\n.asd-chip-empty .asd-chip-plus {\r\n  display: inline-flex;\r\n  width: 12px;\r\n  height: 12px;\r\n  color: var(--asd-text-subtle);\r\n  line-height: 0;\r\n}\r\n\r\n.asd-chip-empty:hover {\r\n  background: var(--asd-hover);\r\n}\r\n\r\n.asd-chip-empty:active {\r\n  background: var(--asd-active);\r\n}\r\n\r\n.asd-chip-missing {\r\n  border: 1px dashed var(--asd-warn-border);\r\n  background: var(--asd-warn-bg);\r\n  color: var(--asd-warn-text);\r\n}\r\n\r\n.asd-slot-number {\r\n  display: block;\r\n  height: 11px;\r\n  color: var(--asd-text-subtle);\r\n  font-family: Consolas, ui-monospace, monospace;\r\n  font-size: 11px;\r\n  line-height: 11px;\r\n  text-align: center;\r\n}\r\n\r\n/* ---------- 横滑大图块 ---------- */\r\n.asd-deck {\r\n  position: relative;\r\n  min-width: 0;\r\n}\r\n\r\n.asd-scroll-clip {\r\n  position: relative;\r\n  min-width: 0;\r\n}\r\n\r\n.asd-scroller {\r\n  display: flex;\r\n  align-items: stretch;\r\n  gap: 10px;\r\n  overflow-x: auto;\r\n  overflow-y: hidden;\r\n  scrollbar-width: none;\r\n  -ms-overflow-style: none;\r\n  overscroll-behavior: contain;\r\n}\r\n\r\n.asd-scroller::-webkit-scrollbar {\r\n  display: none;\r\n  width: 0;\r\n  height: 0;\r\n}\r\n\r\n.asd-card {\r\n  flex: 0 0 142px;\r\n  width: 142px;\r\n  min-width: 142px;\r\n  height: 68px;\r\n  display: flex;\r\n  flex-direction: column;\r\n  align-items: center;\r\n  justify-content: center;\r\n  gap: 5px;\r\n  padding: 0 8px;\r\n  border: 1px solid var(--asd-border);\r\n  border-radius: 9px;\r\n  background: var(--asd-bg);\r\n  color: var(--asd-text);\r\n  transition: background-color 0.12s ease, border-color 0.12s ease;\r\n}\r\n\r\n.asd-card:hover {\r\n  background: var(--asd-hover);\r\n}\r\n\r\n.asd-card:active {\r\n  background: var(--asd-active);\r\n}\r\n\r\n.asd-card.is-kb-active {\r\n  background: var(--asd-hover);\r\n  border-color: var(--asd-focus);\r\n  box-shadow: inset 0 0 0 1px var(--asd-focus);\r\n}\r\n\r\n.asd-card-icon {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  width: 19px;\r\n  height: 19px;\r\n  color: var(--asd-text-icon);\r\n  line-height: 0;\r\n  flex: none;\r\n}\r\n\r\n.asd-card-name {\r\n  display: block;\r\n  max-width: 100%;\r\n  color: var(--asd-text);\r\n  font-size: 13px;\r\n  line-height: 17px;\r\n  white-space: nowrap;\r\n  overflow: hidden;\r\n  text-overflow: ellipsis;\r\n}\r\n\r\n.asd-deck-empty {\r\n  height: 68px;\r\n  width: 100%;\r\n  display: flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  border: 1px dashed var(--asd-border);\r\n  border-radius: 9px;\r\n  color: var(--asd-text-subtle);\r\n  font-size: 12px;\r\n}\r\n\r\n/* 仅在对应方向有溢出内容时显示；属于功能性遮罩，不是装饰渐变。 */\r\n.asd-fade {\r\n  position: absolute;\r\n  top: 0;\r\n  bottom: 0;\r\n  z-index: 2;\r\n  width: 54px;\r\n  display: flex;\r\n  align-items: center;\r\n  color: var(--asd-text-icon);\r\n}\r\n\r\n.asd-fade-right {\r\n  right: 0;\r\n  justify-content: flex-end;\r\n  padding-right: 5px;\r\n  border-radius: 0 9px 9px 0;\r\n  background: linear-gradient(to right, rgba(var(--asd-fade-rgb), 0) 0%, rgba(var(--asd-fade-rgb), 0.9) 52%, rgb(var(--asd-fade-rgb)) 100%);\r\n}\r\n\r\n.asd-fade-left {\r\n  left: 0;\r\n  justify-content: flex-start;\r\n  padding-left: 5px;\r\n  border-radius: 9px 0 0 9px;\r\n  background: linear-gradient(to left, rgba(var(--asd-fade-rgb), 0) 0%, rgba(var(--asd-fade-rgb), 0.9) 52%, rgb(var(--asd-fade-rgb)) 100%);\r\n}\r\n\r\n.asd-fade:hover {\r\n  color: var(--asd-text-strong);\r\n}\r\n\r\n.asd-fade-icon {\r\n  display: inline-flex;\r\n  width: 14px;\r\n  height: 14px;\r\n  line-height: 0;\r\n}\r\n\r\n.asd-scrollbar {\r\n  position: relative;\r\n  height: 3.5px;\r\n  margin-top: 7px;\r\n  border-radius: 2px;\r\n  background: var(--asd-scrollbar-track);\r\n  overflow: hidden;\r\n}\r\n\r\n.asd-scroll-thumb {\r\n  position: absolute;\r\n  top: 0;\r\n  left: 0;\r\n  height: 100%;\r\n  min-width: 24px;\r\n  border-radius: 2px;\r\n  background: var(--asd-scrollbar-thumb);\r\n  will-change: transform;\r\n}\r\n\r\n/* ---------- 独立 Tooltip ---------- */\r\n.asd-tooltip {\r\n  position: fixed;\r\n  left: 0;\r\n  top: 0;\r\n  z-index: 2147483601;\r\n  width: max-content;\r\n  max-width: 300px;\r\n  padding: 8px 12px 9px;\r\n  background: var(--asd-bg);\r\n  border: 1px solid var(--asd-border);\r\n  border-radius: 8px;\r\n  box-shadow: var(--asd-shadow-tip);\r\n  color: var(--asd-text-icon);\r\n  pointer-events: none;\r\n  user-select: none;\r\n  -webkit-user-select: none;\r\n}\r\n\r\n.asd-tooltip-head {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 6px;\r\n}\r\n\r\n.asd-tooltip-title {\r\n  color: var(--asd-text-strong);\r\n  font-size: 13px;\r\n  font-weight: 600;\r\n  line-height: 18px;\r\n}\r\n\r\n.asd-tooltip-meta {\r\n  flex: none;\r\n  padding: 0 5px;\r\n  border: 1px solid var(--asd-border);\r\n  border-radius: 4px;\r\n  background: var(--asd-surface);\r\n  color: var(--asd-text-muted);\r\n  font-family: Consolas, ui-monospace, monospace;\r\n  font-size: 10.5px;\r\n  line-height: 16px;\r\n  white-space: nowrap;\r\n}\r\n\r\n.asd-tooltip-desc {\r\n  margin-top: 2px;\r\n  color: var(--asd-text-muted);\r\n  font-size: 12px;\r\n  line-height: 17px;\r\n  white-space: normal;\r\n  overflow-wrap: anywhere;\r\n}\r\n\r\n.asd-tooltip-arrow {\r\n  position: absolute;\r\n  display: block;\r\n  width: 8px;\r\n  height: 8px;\r\n  background: var(--asd-bg);\r\n  transform: rotate(45deg);\r\n  pointer-events: none;\r\n}\r\n\r\n.asd-tooltip[data-side="right"] .asd-tooltip-arrow {\r\n  left: -5px;\r\n  border-left: 1px solid var(--asd-border);\r\n  border-bottom: 1px solid var(--asd-border);\r\n}\r\n\r\n.asd-tooltip[data-side="left"] .asd-tooltip-arrow {\r\n  right: -5px;\r\n  border-right: 1px solid var(--asd-border);\r\n  border-top: 1px solid var(--asd-border);\r\n}\r\n\r\n/* ---------- 编辑视图 ---------- */\r\n.asd-edit-slots {\r\n  display: flex;\r\n  flex-wrap: nowrap;\r\n  align-items: flex-start;\r\n  gap: 7px;\r\n  min-width: 0;\r\n  overflow-x: auto;\r\n  overflow-y: hidden;\r\n  scrollbar-width: none;\r\n  -ms-overflow-style: none;\r\n  overscroll-behavior: contain;\r\n}\r\n\r\n.asd-edit-slot-btn.is-selected {\r\n  background: var(--asd-hover);\r\n  border-color: var(--asd-focus);\r\n  box-shadow: inset 0 0 0 0.5px var(--asd-focus);\r\n}\r\n\r\n.asd-edit-slot-wrap.is-drag-over .asd-edit-slot-btn {\r\n  border-color: var(--asd-text-strong);\r\n  border-style: dashed;\r\n  background: var(--asd-hover);\r\n}\r\n\r\n.asd-edit-slot-wrap[draggable="true"] .asd-edit-slot-btn {\r\n  cursor: grab;\r\n}\r\n\r\n.asd-edit-slot-wrap[draggable="true"] .asd-edit-slot-btn:active {\r\n  cursor: grabbing;\r\n}\r\n\r\n.asd-edit-slot-changed {\r\n  box-shadow: 0 0 0 1px var(--asd-border-strong);\r\n}\r\n\r\n.asd-edit-slot-wrap.is-selected .asd-slot-number {\r\n  color: var(--asd-text-icon);\r\n  font-weight: 600;\r\n}\r\n\r\n.asd-slot-tools {\r\n  min-height: 24px;\r\n  margin-top: 8px;\r\n  display: flex;\r\n  align-items: center;\r\n  justify-content: space-between;\r\n  gap: 8px;\r\n}\r\n\r\n.asd-slot-caption {\r\n  min-width: 0;\r\n  color: var(--asd-text-muted);\r\n  font-size: 12px;\r\n  line-height: 16px;\r\n  white-space: nowrap;\r\n  overflow: hidden;\r\n  text-overflow: ellipsis;\r\n}\r\n\r\n.asd-slot-caption strong {\r\n  color: var(--asd-text-icon);\r\n  font-weight: 600;\r\n}\r\n\r\n.asd-slot-tool-buttons {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 6px;\r\n  flex: none;\r\n}\r\n\r\n.asd-mini-btn {\r\n  height: 24px;\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  gap: 3px;\r\n  padding: 0 8px;\r\n  border: 1px solid var(--asd-border);\r\n  border-radius: 6px;\r\n  background: var(--asd-bg);\r\n  color: var(--asd-text-icon);\r\n  font-size: 11.5px;\r\n  line-height: 1;\r\n  white-space: nowrap;\r\n  transition: background-color 0.12s ease;\r\n}\r\n\r\n.asd-mini-btn:hover:not(:disabled) {\r\n  background: var(--asd-hover);\r\n}\r\n\r\n.asd-mini-btn:active:not(:disabled) {\r\n  background: var(--asd-active);\r\n}\r\n\r\n.asd-mini-btn .asd-mini-icon {\r\n  display: inline-flex;\r\n  width: 11px;\r\n  height: 11px;\r\n  line-height: 0;\r\n}\r\n\r\n.asd-mini-btn:disabled {\r\n  color: var(--asd-disabled);\r\n  border-color: var(--asd-disabled-border);\r\n}\r\n\r\n.asd-edit-toolbar {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 10px;\r\n  margin-bottom: 9px;\r\n}\r\n\r\n.asd-search-box {\r\n  flex: 1 1 auto;\r\n  min-width: 0;\r\n  height: 32px;\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 6px;\r\n  padding: 0 9px;\r\n  border: 1px solid var(--asd-border);\r\n  border-radius: 7px;\r\n  background: var(--asd-bg);\r\n}\r\n\r\n.asd-search-box:focus-within {\r\n  border-color: var(--asd-focus);\r\n}\r\n\r\n.asd-search-icon {\r\n  display: inline-flex;\r\n  width: 14px;\r\n  height: 14px;\r\n  color: var(--asd-text-subtle);\r\n  flex: none;\r\n  line-height: 0;\r\n}\r\n\r\n.asd-search-input {\r\n  flex: 1 1 auto;\r\n  min-width: 0;\r\n  height: 28px;\r\n  padding: 0;\r\n  border: 0;\r\n  outline: 0;\r\n  background: transparent;\r\n  color: var(--asd-text);\r\n  font-size: 12.5px;\r\n  line-height: normal;\r\n  user-select: text;\r\n  -webkit-user-select: text;\r\n}\r\n\r\n.asd-search-input::placeholder {\r\n  color: var(--asd-text-subtle);\r\n}\r\n\r\n.asd-count {\r\n  flex: none;\r\n  padding-right: 2px;\r\n  color: var(--asd-text-subtle);\r\n  font-size: 12px;\r\n  line-height: 1;\r\n  white-space: nowrap;\r\n}\r\n\r\n.asd-edit-body {\r\n  display: flex;\r\n  align-items: stretch;\r\n  gap: 10px;\r\n  height: 320px;\r\n}\r\n\r\n.asd-skill-list {\r\n  flex: 1 1 auto;\r\n  min-width: 0;\r\n  padding: 4px;\r\n  border: 1px solid var(--asd-border);\r\n  border-radius: 9px;\r\n  background: var(--asd-bg);\r\n  overflow-y: auto;\r\n  overflow-x: hidden;\r\n  scrollbar-width: thin;\r\n  scrollbar-color: var(--asd-scrollbar-thumb) transparent;\r\n}\r\n\r\n.asd-skill-list::-webkit-scrollbar,\r\n.asd-detail::-webkit-scrollbar {\r\n  width: 6px;\r\n  height: 6px;\r\n}\r\n\r\n.asd-skill-list::-webkit-scrollbar-thumb,\r\n.asd-detail::-webkit-scrollbar-thumb {\r\n  background: var(--asd-scrollbar-thumb);\r\n  border-radius: 3px;\r\n}\r\n\r\n.asd-skill-list::-webkit-scrollbar-track,\r\n.asd-detail::-webkit-scrollbar-track {\r\n  background: transparent;\r\n}\r\n\r\n.asd-skill-row {\r\n  width: 100%;\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 8px;\r\n  padding: 6px 7px;\r\n  border: 1px solid transparent;\r\n  border-radius: 7px;\r\n  background: var(--asd-bg);\r\n  color: var(--asd-text);\r\n  text-align: left;\r\n  transition: background-color 0.1s ease;\r\n}\r\n\r\n.asd-skill-row + .asd-skill-row {\r\n  margin-top: 1px;\r\n}\r\n\r\n.asd-skill-row:hover {\r\n  background: var(--asd-surface);\r\n}\r\n\r\n.asd-skill-row.is-selected {\r\n  background: var(--asd-hover);\r\n  border-color: var(--asd-border);\r\n}\r\n\r\n.asd-skill-row-icon {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  width: 15px;\r\n  height: 15px;\r\n  color: var(--asd-text-icon);\r\n  flex: none;\r\n  line-height: 0;\r\n}\r\n\r\n.asd-skill-row-main {\r\n  flex: 1 1 auto;\r\n  min-width: 0;\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 1px;\r\n}\r\n\r\n.asd-skill-row-name {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 4px;\r\n  min-width: 0;\r\n  color: var(--asd-text);\r\n  font-size: 12.5px;\r\n  line-height: 17px;\r\n}\r\n\r\n.asd-skill-name-text {\r\n  min-width: 0;\r\n  overflow: hidden;\r\n  text-overflow: ellipsis;\r\n  white-space: nowrap;\r\n}\r\n\r\n.asd-skill-flag {\r\n  flex: none;\r\n  display: inline-block;\r\n  padding: 0 4px;\r\n  border: 1px solid var(--asd-border);\r\n  border-radius: 4px;\r\n  background: var(--asd-surface);\r\n  color: var(--asd-text-muted);\r\n  font-size: 10px;\r\n  font-weight: 400;\r\n  line-height: 14px;\r\n  white-space: nowrap;\r\n}\r\n\r\n.asd-skill-row-desc {\r\n  display: block;\r\n  min-width: 0;\r\n  color: var(--asd-text-muted);\r\n  font-size: 11.5px;\r\n  line-height: 15px;\r\n  white-space: nowrap;\r\n  overflow: hidden;\r\n  text-overflow: ellipsis;\r\n}\r\n\r\n.asd-slot-badge {\r\n  flex: none;\r\n  min-width: 19px;\r\n  height: 19px;\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  padding: 0 5px;\r\n  border: 1px solid var(--asd-border);\r\n  border-radius: 6px;\r\n  background: var(--asd-hover);\r\n  color: var(--asd-text-icon);\r\n  font-family: Consolas, ui-monospace, monospace;\r\n  font-size: 11px;\r\n  line-height: 1;\r\n}\r\n\r\n.asd-list-empty {\r\n  padding: 28px 8px;\r\n  color: var(--asd-text-subtle);\r\n  font-size: 12px;\r\n  line-height: 18px;\r\n  text-align: center;\r\n}\r\n\r\n.asd-detail {\r\n  flex: 0 0 322px;\r\n  width: 322px;\r\n  min-width: 0;\r\n  padding: 9px 10px 10px;\r\n  border: 1px solid var(--asd-border);\r\n  border-radius: 9px;\r\n  background: var(--asd-bg);\r\n  overflow-y: auto;\r\n  overflow-x: hidden;\r\n  scrollbar-width: thin;\r\n  scrollbar-color: var(--asd-scrollbar-thumb) transparent;\r\n}\r\n\r\n.asd-detail-empty {\r\n  width: 100%;\r\n  height: 100%;\r\n  min-height: 120px;\r\n  display: flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  padding: 16px;\r\n  color: var(--asd-text-subtle);\r\n  font-size: 12px;\r\n  line-height: 18px;\r\n  text-align: center;\r\n}\r\n\r\n.asd-detail-head {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 6px;\r\n  min-width: 0;\r\n  min-height: 18px;\r\n  margin-bottom: 8px;\r\n}\r\n\r\n.asd-detail-icon {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  width: 16px;\r\n  height: 16px;\r\n  color: var(--asd-text-icon);\r\n  flex: none;\r\n  line-height: 0;\r\n}\r\n\r\n.asd-detail-name {\r\n  min-width: 0;\r\n  color: var(--asd-text-strong);\r\n  font-size: 13px;\r\n  font-weight: 600;\r\n  line-height: 18px;\r\n  white-space: nowrap;\r\n  overflow: hidden;\r\n  text-overflow: ellipsis;\r\n}\r\n\r\n.asd-detail-bound {\r\n  flex: none;\r\n  margin-left: auto;\r\n  padding: 1px 6px;\r\n  border: 1px solid var(--asd-border);\r\n  border-radius: 5px;\r\n  background: var(--asd-surface);\r\n  color: var(--asd-text-muted);\r\n  font-size: 11px;\r\n  line-height: 15px;\r\n  white-space: nowrap;\r\n}\r\n\r\n.asd-detail-label-row {\r\n  display: flex;\r\n  align-items: center;\r\n  justify-content: space-between;\r\n  gap: 8px;\r\n  min-height: 16px;\r\n  margin-bottom: 4px;\r\n}\r\n\r\n.asd-detail-label-group {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  gap: 6px;\r\n}\r\n\r\n.asd-detail-label {\r\n  color: var(--asd-text-muted);\r\n  font-size: 11.5px;\r\n  line-height: 16px;\r\n  white-space: nowrap;\r\n}\r\n\r\n.asd-desc-counter {\r\n  color: var(--asd-text-subtle);\r\n  font-family: Consolas, ui-monospace, monospace;\r\n  font-size: 10.5px;\r\n  line-height: 16px;\r\n}\r\n\r\n.asd-text-btn {\r\n  padding: 0;\r\n  border: 0;\r\n  background: none;\r\n  color: var(--asd-text-muted);\r\n  font-size: 11px;\r\n  line-height: 16px;\r\n  white-space: nowrap;\r\n  text-decoration: underline;\r\n  text-underline-offset: 2px;\r\n  cursor: pointer;\r\n}\r\n\r\n.asd-text-btn:hover {\r\n  color: var(--asd-text-strong);\r\n}\r\n\r\n.asd-icon-grid {\r\n  display: grid;\r\n  grid-template-columns: repeat(6, 1fr);\r\n  gap: 4px;\r\n  margin-bottom: 8px;\r\n}\r\n\r\n.asd-icon-btn {\r\n  height: 26px;\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  border: 1px solid transparent;\r\n  border-radius: 6px;\r\n  background: var(--asd-bg);\r\n  color: var(--asd-text-icon);\r\n  cursor: pointer;\r\n  transition: background-color 0.1s ease;\r\n}\r\n\r\n.asd-icon-btn:hover {\r\n  background: var(--asd-hover);\r\n}\r\n\r\n.asd-icon-btn.is-selected {\r\n  background: var(--asd-hover);\r\n  border-color: var(--asd-focus);\r\n}\r\n\r\n.asd-icon-btn svg {\r\n  display: block;\r\n}\r\n\r\n.asd-desc-input {\r\n  display: block;\r\n  width: 100%;\r\n  height: 48px;\r\n  padding: 4px 6px;\r\n  border: 1px solid var(--asd-border);\r\n  border-radius: 6px;\r\n  background: var(--asd-bg);\r\n  color: var(--asd-text-icon);\r\n  font-size: 12px;\r\n  line-height: 17px;\r\n  resize: none;\r\n  overflow-y: auto;\r\n  outline: none;\r\n  user-select: text;\r\n  -webkit-user-select: text;\r\n}\r\n\r\n.asd-desc-input:focus {\r\n  border-color: var(--asd-focus);\r\n}\r\n\r\n.asd-desc-input::placeholder {\r\n  color: var(--asd-text-subtle);\r\n}\r\n\r\n.asd-detail-actions {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 6px;\r\n  margin-top: 8px;\r\n}\r\n\r\n.asd-bind-btn {\r\n  flex: 1 1 auto;\r\n  height: 28px;\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  gap: 5px;\r\n  padding: 0 8px;\r\n  border: 1px solid var(--asd-border-strong);\r\n  border-radius: 7px;\r\n  background: var(--asd-surface);\r\n  color: var(--asd-text-strong);\r\n  font-size: 12px;\r\n  font-weight: 600;\r\n  line-height: 1;\r\n  white-space: nowrap;\r\n  transition: background-color 0.12s ease;\r\n}\r\n\r\n.asd-bind-btn:hover:not(:disabled) {\r\n  background: var(--asd-hover);\r\n}\r\n\r\n.asd-bind-btn:active:not(:disabled) {\r\n  background: var(--asd-active);\r\n}\r\n\r\n.asd-bind-btn:disabled {\r\n  opacity: 0.55;\r\n}\r\n\r\n.asd-detail-toggles {\r\n  display: flex;\r\n  align-items: center;\r\n  flex-wrap: wrap;\r\n  gap: 4px 12px;\r\n  margin-top: 7px;\r\n  color: var(--asd-text-muted);\r\n  font-size: 11.5px;\r\n  line-height: 16px;\r\n}\r\n\r\n.asd-check {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  gap: 4px;\r\n  white-space: nowrap;\r\n  cursor: pointer;\r\n}\r\n\r\n.asd-check input[type="checkbox"] {\r\n  width: 12px;\r\n  height: 12px;\r\n  margin: 0;\r\n  accent-color: var(--asd-text-icon);\r\n  cursor: pointer;\r\n}\r\n\r\n.asd-edit-footer {\r\n  display: flex;\r\n  align-items: center;\r\n  justify-content: space-between;\r\n  gap: 10px;\r\n  margin-top: 9px;\r\n  padding-top: 8px;\r\n  border-top: 1px solid var(--asd-divider);\r\n  color: var(--asd-text-subtle);\r\n  font-size: 11px;\r\n  line-height: 1;\r\n}\r\n\r\n.asd-footer-meta {\r\n  white-space: nowrap;\r\n  overflow: hidden;\r\n  text-overflow: ellipsis;\r\n}\r\n\r\n.asd-footer-actions {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  gap: 10px;\r\n  flex: none;\r\n}\r\n\r\n.asd-toast {\r\n  position: fixed;\r\n  left: 50%;\r\n  bottom: 20px;\r\n  z-index: 2147483602;\r\n  padding: 6px 12px;\r\n  border: 1px solid var(--asd-border-strong);\r\n  border-radius: 999px;\r\n  background: var(--asd-bg);\r\n  color: var(--asd-text-strong);\r\n  box-shadow: var(--asd-shadow-tip);\r\n  font-family: "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif;\r\n  font-size: 12px;\r\n  line-height: 1.2;\r\n  transform: translateX(-50%);\r\n  pointer-events: none;\r\n  animation: asd-enter 0.14s ease-out;\r\n}\r\n\r\n/* 极轻的禁用/空槽反馈，不使用装饰性动画。 */\r\n@keyframes asd-nudge {\r\n  0%, 100% { transform: translateY(0); }\r\n  50% { transform: translateY(-1px); }\r\n}\r\n\r\n.asd-chip.asd-nudge {\r\n  animation: asd-nudge 0.18s ease;\r\n}\r\n\r\n@media (max-width: 680px) {\r\n  .asd-edit-body {\r\n    flex-direction: column;\r\n    height: auto;\r\n    max-height: 440px;\r\n  }\r\n  .asd-skill-list {\r\n    max-height: 160px;\r\n  }\r\n  .asd-detail {\r\n    flex: 0 0 auto;\r\n    width: 100%;\r\n  }\r\n  .asd-hint {\r\n    display: none;\r\n  }\r\n}\r\n\r\n@media (prefers-reduced-motion: reduce) {\r\n  .asd-panel { animation: none; }\r\n  .asd-toast { animation: none; }\r\n  .asd-chip.asd-nudge { animation: none; }\r\n  .asd-panel * { transition: none !important; }\r\n}\r\n\r\n/* ---------- 分组弹窗 / 不可用槽位 / 分组与排序编辑 ---------- */\r\n.asd-group-popover {\r\n  --asd-bg: #FFFFFF;\r\n  --asd-surface: #F9FAFB;\r\n  --asd-border: #E5E7EB;\r\n  --asd-border-strong: #D1D5DB;\r\n  --asd-focus: #9CA3AF;\r\n  --asd-text: #1F2937;\r\n  --asd-text-strong: #111827;\r\n  --asd-text-icon: #374151;\r\n  --asd-text-muted: #6B7280;\r\n  --asd-text-subtle: #9CA3AF;\r\n  --asd-hover: #F3F4F6;\r\n  --asd-active: #E9EBEE;\r\n  --asd-divider: #ECEEF0;\r\n  --asd-scrollbar-thumb: #D1D5DB;\r\n  --asd-shadow-tip: 0 4px 16px rgba(0, 0, 0, 0.08);\r\n  box-sizing: border-box;\r\n  font-family: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;\r\n  text-align: left;\r\n  -webkit-font-smoothing: antialiased;\r\n  position: fixed;\r\n  left: 0;\r\n  top: 0;\r\n  z-index: 2147483600;\r\n  width: 344px;\r\n  max-width: calc(100vw - 16px);\r\n  padding: 10px;\r\n  background: var(--asd-bg);\r\n  border: 1px solid var(--asd-border);\r\n  border-radius: 10px;\r\n  box-shadow: var(--asd-shadow-tip);\r\n  color: var(--asd-text);\r\n  pointer-events: auto;\r\n  user-select: none;\r\n  -webkit-user-select: none;\r\n  animation: asd-enter 0.1s ease-out;\r\n}\r\n.asd-group-popover[data-theme="dark"] {\r\n  --asd-bg: #1E1F24;\r\n  --asd-surface: #262830;\r\n  --asd-border: #333640;\r\n  --asd-border-strong: #454957;\r\n  --asd-focus: #6B7280;\r\n  --asd-text: #E5E7EB;\r\n  --asd-text-strong: #F9FAFB;\r\n  --asd-text-icon: #D1D5DB;\r\n  --asd-text-muted: #9CA3AF;\r\n  --asd-text-subtle: #6B7280;\r\n  --asd-hover: #2C2F39;\r\n  --asd-active: #373B47;\r\n  --asd-divider: #2D303A;\r\n  --asd-scrollbar-thumb: #4B5060;\r\n  --asd-shadow-tip: 0 6px 20px rgba(0, 0, 0, 0.48);\r\n}\r\n.asd-group-popover *, .asd-group-popover *::before, .asd-group-popover *::after { box-sizing: border-box; }\r\n.asd-group-popover[hidden] { display: none !important; }\r\n.asd-group-popover :where(button) {\r\n  appearance: none;\r\n  -webkit-appearance: none;\r\n  margin: 0;\r\n  padding: 0;\r\n  border: 0;\r\n  background: none;\r\n  color: inherit;\r\n  font: inherit;\r\n  line-height: 1;\r\n  text-align: inherit;\r\n  cursor: pointer;\r\n}\r\n.asd-group-popover :where(svg) { display: block; flex: none; }\r\n.asd-group-popover-head {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 6px;\r\n  min-width: 0;\r\n  padding: 0 2px 8px;\r\n  margin-bottom: 8px;\r\n  border-bottom: 1px solid var(--asd-divider);\r\n}\r\n.asd-group-popover-icon {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  width: 15px;\r\n  height: 15px;\r\n  color: var(--asd-text-icon);\r\n  flex: none;\r\n}\r\n.asd-group-popover-title {\r\n  min-width: 0;\r\n  overflow: hidden;\r\n  text-overflow: ellipsis;\r\n  white-space: nowrap;\r\n  color: var(--asd-text-strong);\r\n  font-size: 13px;\r\n  font-weight: 600;\r\n  line-height: 18px;\r\n}\r\n.asd-group-popover-count {\r\n  flex: none;\r\n  padding: 0 5px;\r\n  border: 1px solid var(--asd-border);\r\n  border-radius: 4px;\r\n  background: var(--asd-surface);\r\n  color: var(--asd-text-muted);\r\n  font-family: Consolas, ui-monospace, monospace;\r\n  font-size: 10.5px;\r\n  line-height: 16px;\r\n}\r\n.asd-group-popover-close {\r\n  margin-left: auto;\r\n  width: 22px;\r\n  height: 22px;\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  border-radius: 6px;\r\n  color: var(--asd-text-muted);\r\n  flex: none;\r\n}\r\n.asd-group-popover-close:hover { background: var(--asd-hover); color: var(--asd-text-strong); }\r\n.asd-group-grid {\r\n  display: grid;\r\n  grid-template-columns: repeat(2, minmax(0, 1fr));\r\n  gap: 6px;\r\n  max-height: 248px;\r\n  overflow-y: auto;\r\n  overflow-x: hidden;\r\n  padding-right: 1px;\r\n  scrollbar-width: thin;\r\n  scrollbar-color: var(--asd-scrollbar-thumb) transparent;\r\n}\r\n.asd-group-grid::-webkit-scrollbar { width: 6px; }\r\n.asd-group-grid::-webkit-scrollbar-thumb { background: var(--asd-scrollbar-thumb); border-radius: 3px; }\r\n.asd-group-grid::-webkit-scrollbar-track { background: transparent; }\r\n.asd-group-item {\r\n  height: 36px;\r\n  min-width: 0;\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 7px;\r\n  padding: 0 9px;\r\n  border: 1px solid var(--asd-border);\r\n  border-radius: 7px;\r\n  background: var(--asd-bg);\r\n  color: var(--asd-text);\r\n  transition: background-color 0.12s ease, border-color 0.12s ease;\r\n}\r\n.asd-group-item:hover { background: var(--asd-hover); }\r\n.asd-group-item:active { background: var(--asd-active); }\r\n.asd-group-item-icon {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  width: 15px;\r\n  height: 15px;\r\n  color: var(--asd-text-icon);\r\n  flex: none;\r\n}\r\n.asd-group-item-name {\r\n  min-width: 0;\r\n  overflow: hidden;\r\n  text-overflow: ellipsis;\r\n  white-space: nowrap;\r\n  font-size: 12.5px;\r\n  line-height: 17px;\r\n}\r\n.asd-chip-unavailable {\r\n  border: 1px dashed var(--asd-border-strong);\r\n  background: var(--asd-surface);\r\n  color: var(--asd-text-muted);\r\n  opacity: 0.72;\r\n}\r\n.asd-chip-unavailable .asd-chip-icon { color: var(--asd-text-muted); }\r\n.asd-chip-unavailable:hover { background: var(--asd-hover); opacity: 0.9; }\r\n.asd-card { position: relative; }\r\n.asd-card-badge {\r\n  position: absolute;\r\n  top: 5px;\r\n  right: 6px;\r\n  padding: 0 4px;\r\n  border: 1px solid var(--asd-border);\r\n  border-radius: 4px;\r\n  background: var(--asd-surface);\r\n  color: var(--asd-text-muted);\r\n  font-family: Consolas, ui-monospace, monospace;\r\n  font-size: 10px;\r\n  line-height: 14px;\r\n  pointer-events: none;\r\n}\r\n.asd-card-group.is-popover-open {\r\n  background: var(--asd-hover);\r\n  border-color: var(--asd-focus);\r\n  box-shadow: inset 0 0 0 1px var(--asd-focus);\r\n}\r\n.asd-edit-tabs {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  gap: 2px;\r\n  padding: 2px;\r\n  border: 1px solid var(--asd-border);\r\n  border-radius: 7px;\r\n  background: var(--asd-surface);\r\n}\r\n.asd-edit-groups-view {\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 9px;\r\n}\r\n.asd-groups-toolbar {\r\n  display: flex;\r\n  align-items: center;\r\n  justify-content: space-between;\r\n  gap: 8px;\r\n}\r\n.asd-groups-toolbar-left {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 6px;\r\n}\r\n.asd-groups-body {\r\n  display: flex;\r\n  align-items: stretch;\r\n  gap: 10px;\r\n  height: 368px;\r\n}\r\n.asd-order-list {\r\n  flex: 1 1 auto;\r\n  min-width: 0;\r\n  padding: 4px;\r\n  border: 1px solid var(--asd-border);\r\n  border-radius: 9px;\r\n  background: var(--asd-bg);\r\n  overflow-y: auto;\r\n  overflow-x: hidden;\r\n  scrollbar-width: thin;\r\n  scrollbar-color: var(--asd-scrollbar-thumb) transparent;\r\n}\r\n.asd-order-list::-webkit-scrollbar,\r\n.asd-group-editor::-webkit-scrollbar,\r\n.asd-member-list::-webkit-scrollbar { width: 6px; }\r\n.asd-order-list::-webkit-scrollbar-thumb,\r\n.asd-group-editor::-webkit-scrollbar-thumb,\r\n.asd-member-list::-webkit-scrollbar-thumb { background: var(--asd-scrollbar-thumb); border-radius: 3px; }\r\n.asd-order-row {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 6px;\r\n  padding: 5px 6px;\r\n  border: 1px solid transparent;\r\n  border-radius: 7px;\r\n  background: var(--asd-bg);\r\n  color: var(--asd-text);\r\n  transition: background-color 0.1s ease, border-color 0.1s ease;\r\n}\r\n.asd-order-row + .asd-order-row { margin-top: 2px; }\r\n.asd-order-row:hover { background: var(--asd-surface); }\r\n.asd-order-row.is-selected { background: var(--asd-hover); border-color: var(--asd-border); }\r\n.asd-order-row.is-drag-over { border-color: var(--asd-text-strong); border-style: dashed; background: var(--asd-hover); }\r\n.asd-order-row[draggable="true"] { cursor: grab; }\r\n.asd-order-row-main {\r\n  flex: 1 1 auto;\r\n  min-width: 0;\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 6px;\r\n  padding: 2px 0;\r\n}\r\n.asd-order-row-icon {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  width: 15px;\r\n  height: 15px;\r\n  color: var(--asd-text-icon);\r\n  flex: none;\r\n}\r\n.asd-order-row-name {\r\n  min-width: 0;\r\n  overflow: hidden;\r\n  text-overflow: ellipsis;\r\n  white-space: nowrap;\r\n  font-size: 12.5px;\r\n  line-height: 17px;\r\n}\r\n.asd-order-row-actions {\r\n  display: inline-flex;\r\n  align-items: center;\r\n  gap: 2px;\r\n  flex: none;\r\n}\r\n.asd-order-move-btn {\r\n  width: 22px;\r\n  height: 22px;\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  border: 1px solid var(--asd-border);\r\n  border-radius: 5px;\r\n  background: var(--asd-bg);\r\n  color: var(--asd-text-muted);\r\n  font-size: 11px;\r\n}\r\n.asd-order-move-btn:hover:not(:disabled) { background: var(--asd-hover); color: var(--asd-text-strong); }\r\n.asd-order-move-btn:disabled { opacity: 0.35; cursor: default; }\r\n.asd-group-editor {\r\n  flex: 0 0 322px;\r\n  width: 322px;\r\n  min-width: 0;\r\n  padding: 9px 10px 10px;\r\n  border: 1px solid var(--asd-border);\r\n  border-radius: 9px;\r\n  background: var(--asd-bg);\r\n  overflow-y: auto;\r\n  overflow-x: hidden;\r\n  scrollbar-width: thin;\r\n  scrollbar-color: var(--asd-scrollbar-thumb) transparent;\r\n  display: flex;\r\n  flex-direction: column;\r\n  gap: 7px;\r\n}\r\n.asd-text-input {\r\n  display: block;\r\n  width: 100%;\r\n  height: 30px;\r\n  padding: 0 8px;\r\n  border: 1px solid var(--asd-border);\r\n  border-radius: 6px;\r\n  background: var(--asd-bg);\r\n  color: var(--asd-text-strong);\r\n  font-size: 12.5px;\r\n  outline: none;\r\n  user-select: text;\r\n  -webkit-user-select: text;\r\n}\r\n.asd-text-input:focus { border-color: var(--asd-focus); }\r\n.asd-member-search {\r\n  height: 26px;\r\n  padding: 0 7px;\r\n  font-size: 11.5px;\r\n}\r\n.asd-member-list {\r\n  flex: 1 1 auto;\r\n  min-height: 110px;\r\n  max-height: 170px;\r\n  overflow-y: auto;\r\n  border: 1px solid var(--asd-border);\r\n  border-radius: 6px;\r\n  padding: 3px;\r\n  background: var(--asd-surface);\r\n  scrollbar-width: thin;\r\n  scrollbar-color: var(--asd-scrollbar-thumb) transparent;\r\n}\r\n.asd-member-row {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 6px;\r\n  padding: 4px 6px;\r\n  border-radius: 5px;\r\n  font-size: 12px;\r\n  color: var(--asd-text);\r\n  cursor: pointer;\r\n}\r\n.asd-member-row:hover { background: var(--asd-hover); }\r\n.asd-member-row input[type="checkbox"] {\r\n  width: 12px;\r\n  height: 12px;\r\n  margin: 0;\r\n  accent-color: var(--asd-text-icon);\r\n  flex: none;\r\n}\r\n.asd-member-name {\r\n  min-width: 0;\r\n  overflow: hidden;\r\n  text-overflow: ellipsis;\r\n  white-space: nowrap;\r\n  flex: 1 1 auto;\r\n}\r\n.asd-readonly-chips {\r\n  display: flex;\r\n  flex-wrap: wrap;\r\n  gap: 5px;\r\n  padding: 4px 0;\r\n}\r\n.asd-readonly-chip {\r\n  padding: 2px 7px;\r\n  border: 1px solid var(--asd-border);\r\n  border-radius: 5px;\r\n  background: var(--asd-surface);\r\n  color: var(--asd-text-muted);\r\n  font-size: 11.5px;\r\n  line-height: 16px;\r\n}\r\n.asd-danger-btn {\r\n  height: 28px;\r\n  display: inline-flex;\r\n  align-items: center;\r\n  justify-content: center;\r\n  gap: 5px;\r\n  padding: 0 10px;\r\n  border: 1px solid var(--asd-border);\r\n  border-radius: 6px;\r\n  background: var(--asd-bg);\r\n  color: var(--asd-error);\r\n  font-size: 12px;\r\n  width: 100%;\r\n}\r\n.asd-danger-btn:hover { background: var(--asd-hover); border-color: var(--asd-error); }\r\n@media (max-width: 680px) {\r\n  .asd-groups-body { flex-direction: column; height: auto; max-height: 440px; }\r\n  .asd-order-list { max-height: 160px; }\r\n  .asd-group-editor { flex: 0 0 auto; width: 100%; }\r\n}\r\n';
 
   // assets/preset-skills.json
   var preset_skills_default = {
@@ -192,6 +192,27 @@ var __agySkillDeckBundle = (() => {
   function isRecord(value) {
     return value !== null && typeof value === "object" && !Array.isArray(value);
   }
+  function cloneCustomGroups(groups) {
+    if (!Array.isArray(groups)) return [];
+    return groups.filter((g) => isRecord(g) && typeof g.id === "string" && g.id.startsWith("custom:") && typeof g.name === "string").map((g) => ({
+      id: g.id,
+      name: g.name,
+      icon: typeof g.icon === "string" ? g.icon : "layers",
+      skills: Array.isArray(g.skills) ? [...new Set(g.skills.filter((id) => typeof id === "string" && id))] : []
+    }));
+  }
+  function clonePluginGroupOverrides(overrides) {
+    if (!isRecord(overrides)) return {};
+    const out = {};
+    for (const [key, value] of Object.entries(overrides)) {
+      if (!key.startsWith("plugin:") || !isRecord(value)) continue;
+      const entry = {};
+      if (typeof value.name === "string" && value.name.trim()) entry.name = value.name.trim();
+      if (typeof value.icon === "string" && value.icon.trim()) entry.icon = value.icon.trim();
+      if (Object.keys(entry).length > 0) out[key] = entry;
+    }
+    return out;
+  }
   function clonePreferences(preferences) {
     return {
       version: 1,
@@ -201,7 +222,10 @@ var __agySkillDeckBundle = (() => {
       hidden: [...preferences?.hidden || []],
       pinned: [...preferences?.pinned || []],
       theme: cleanTheme(preferences?.theme),
-      usage: cloneUsage(preferences?.usage)
+      usage: cloneUsage(preferences?.usage),
+      customGroups: cloneCustomGroups(preferences?.customGroups),
+      pluginGroupOverrides: clonePluginGroupOverrides(preferences?.pluginGroupOverrides),
+      deckOrder: Array.isArray(preferences?.deckOrder) ? [...new Set(preferences.deckOrder.filter((k) => typeof k === "string" && /^(skill|group):.+/.test(k)))] : []
     };
   }
   function defaultIconFor(id, { presetSkills, iconNames }) {
@@ -211,7 +235,7 @@ var __agySkillDeckBundle = (() => {
   function hasOwn(object, key) {
     return Object.prototype.hasOwnProperty.call(object || {}, key);
   }
-  function deriveViewModel({ catalog, preferences, presetSkills, iconNames, presetDescriptions }) {
+  function deriveViewModel({ catalog, preferences, presetSkills, iconNames, presetDescriptions, pluginSources }) {
     const prefs = preferences || {};
     const overrides = isRecord(prefs.iconOverrides) ? prefs.iconOverrides : {};
     const descriptions = isRecord(prefs.descriptionOverrides) ? prefs.descriptionOverrides : {};
@@ -259,17 +283,110 @@ var __agySkillDeckBundle = (() => {
     const remaining = effectiveAll.filter((s) => !boundIds.has(s.id) && !s.hidden);
     const remainingById = new Map(remaining.map((s) => [s.id, s]));
     const pinnedSkills = [];
+    const unpinnedMap = new Map(remainingById);
     for (const id of pinned) {
-      if (remainingById.has(id)) {
-        pinnedSkills.push(remainingById.get(id));
-        remainingById.delete(id);
+      if (unpinnedMap.has(id)) {
+        pinnedSkills.push(unpinnedMap.get(id));
+        unpinnedMap.delete(id);
       }
     }
-    const bottom = [...pinnedSkills, ...remaining.filter((s) => remainingById.has(s.id))];
+    const bottom = [...pinnedSkills, ...remaining.filter((s) => unpinnedMap.has(s.id))];
+    const groupsById = /* @__PURE__ */ new Map();
+    const assigned = /* @__PURE__ */ new Set();
+    const rawItems = [];
+    const customGroups = Array.isArray(prefs.customGroups) ? prefs.customGroups : [];
+    for (const cg of customGroups) {
+      if (!cg || !cg.id || !cg.name) continue;
+      const skills = [];
+      for (const sid of Array.isArray(cg.skills) ? cg.skills : []) {
+        if (!remainingById.has(sid) || assigned.has(sid)) continue;
+        assigned.add(sid);
+        skills.push(remainingById.get(sid));
+      }
+      if (skills.length > 0) {
+        const group = {
+          id: cg.id,
+          kind: "custom",
+          name: cg.name,
+          defaultName: cg.name,
+          icon: iconNames?.has(cg.icon) ? cg.icon : "layers",
+          iconOverridden: false,
+          nameOverridden: false,
+          skills
+        };
+        groupsById.set(group.id, group);
+        rawItems.push({ key: `group:${group.id}`, type: "group", group });
+      }
+    }
+    const builtinSet = new Set(Array.isArray(pluginSources?.builtinIds) ? pluginSources.builtinIds : []);
+    const skillToPlugin = isRecord(pluginSources?.skillToPlugin) ? pluginSources.skillToPlugin : {};
+    const pluginsMap = isRecord(pluginSources?.plugins) ? pluginSources.plugins : {};
+    const pluginOverrides = isRecord(prefs.pluginGroupOverrides) ? prefs.pluginGroupOverrides : {};
+    const pluginBuckets = /* @__PURE__ */ new Map();
+    for (const s of remaining) {
+      if (assigned.has(s.id) || builtinSet.has(s.id)) continue;
+      const pid = skillToPlugin[s.id];
+      if (!pid) continue;
+      if (!pluginBuckets.has(pid)) pluginBuckets.set(pid, []);
+      pluginBuckets.get(pid).push(s);
+    }
+    const emittedPlugins = /* @__PURE__ */ new Set();
+    for (const s of remaining) {
+      if (assigned.has(s.id)) continue;
+      const pid = !builtinSet.has(s.id) ? skillToPlugin[s.id] : null;
+      const bucket = pid ? pluginBuckets.get(pid) : null;
+      if (bucket && bucket.length >= 2) {
+        if (emittedPlugins.has(pid)) continue;
+        emittedPlugins.add(pid);
+        const groupId = `plugin:${pid}`;
+        const defaultName = pluginsMap[pid]?.name || pid;
+        const ov = isRecord(pluginOverrides[groupId]) ? pluginOverrides[groupId] : {};
+        const name = typeof ov.name === "string" && ov.name.trim() ? ov.name.trim() : defaultName;
+        const icon = typeof ov.icon === "string" && iconNames?.has(ov.icon) ? ov.icon : "layers";
+        const group = {
+          id: groupId,
+          pluginId: pid,
+          kind: "plugin",
+          name,
+          defaultName,
+          icon,
+          iconOverridden: Boolean(ov.icon && iconNames?.has(ov.icon)),
+          nameOverridden: Boolean(ov.name && ov.name.trim()),
+          skills: bucket
+        };
+        groupsById.set(groupId, group);
+        rawItems.push({ key: `group:${groupId}`, type: "group", group });
+      } else {
+        rawItems.push({ key: `skill:${s.id}`, type: "skill", skill: s });
+      }
+    }
+    const rawByKey = new Map(rawItems.map((item) => [item.key, item]));
+    const deckItems = [];
+    for (const key of Array.isArray(prefs.deckOrder) ? prefs.deckOrder : []) {
+      if (rawByKey.has(key)) {
+        deckItems.push(rawByKey.get(key));
+        rawByKey.delete(key);
+      }
+    }
+    for (const id of pinned) {
+      const k = `skill:${id}`;
+      if (rawByKey.has(k)) {
+        deckItems.push(rawByKey.get(k));
+        rawByKey.delete(k);
+      }
+    }
+    for (const item of rawItems) {
+      if (rawByKey.has(item.key)) {
+        deckItems.push(item);
+        rawByKey.delete(item.key);
+      }
+    }
     return {
       slots,
       missingBindings,
       bottom,
+      deckItems,
+      groupsById,
       all: effectiveAll,
       byId,
       boundIds,
@@ -518,22 +635,22 @@ var __agySkillDeckBundle = (() => {
   function esc(value) {
     return String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
   }
-  function viewFor(catalog, preferences) {
+  function viewFor(catalog, preferences, pluginSources = null) {
     return deriveViewModel({
       catalog,
       preferences,
       presetSkills: PRESET_SKILLS,
       iconNames: ICON_SET,
-      presetDescriptions: PRESET_DESCRIPTIONS
+      presetDescriptions: PRESET_DESCRIPTIONS,
+      pluginSources
     });
   }
   function anchorFor(editor) {
     return editor.closest('[data-testid="agent-input-box"]') || editor.closest("#antigravity.agentSidePanelInputBox") || editor.parentElement || null;
   }
   function readOptionLabel(option) {
-    const label = option.querySelector('[data-testid="menu-option-label"]')?.textContent?.trim();
-    if (label) return label;
-    return (option.getAttribute("aria-label") || "").trim();
+    const raw = option.querySelector('[data-testid="menu-option-label"]')?.textContent?.trim() || (option.getAttribute("aria-label") || "").trim();
+    return raw.replace(/[\u200b\ufeff]/g, "").replace(/^\/+/, "").trim();
   }
   function readOptionDescription(option) {
     return option.querySelector('[data-testid="menu-option-description"]')?.textContent?.trim() || "";
@@ -554,6 +671,7 @@ var __agySkillDeckBundle = (() => {
     constructor(boot) {
       this.boot = boot || {};
       this.prefs = clonePreferences(boot.preferences || {});
+      this.pluginSources = boot.pluginSources || { version: "", builtinIds: [], plugins: {}, skillToPlugin: {} };
       this.delayMs = Number(boot.tooltipDelayMs) || 180;
       this.disposed = false;
       this.mode = "idle";
@@ -564,8 +682,12 @@ var __agySkillDeckBundle = (() => {
       this.anchor = null;
       this.menu = null;
       this.hiddenMenu = null;
+      this.menuObserver = null;
+      this.observedMenu = null;
       this.panel = null;
       this.scroller = null;
+      this.openGroupId = null;
+      this.popoverEl = null;
       this.editState = null;
       this.editHref = "";
       this.suspendUntil = 0;
@@ -589,6 +711,7 @@ var __agySkillDeckBundle = (() => {
       this.deckFilter = "all";
       this.kbCardIndex = -1;
       this.dragSlotIndex = -1;
+      this.dragOrderKey = null;
       this.toastTimer = null;
       this.toastEl = null;
     }
@@ -609,6 +732,7 @@ var __agySkillDeckBundle = (() => {
         },
         dispose: (reason) => this.dispose(reason || "sidecar-request"),
         applyPreferences: (next) => this.applyPreferences(next),
+        applyPluginSources: (next) => this.applyPluginSources(next),
         debug: () => this.debugSnapshot()
       };
       this.tick();
@@ -691,6 +815,7 @@ var __agySkillDeckBundle = (() => {
       if (this.host) this.host.style.colorScheme = resolved;
       if (this.panel) this.panel.dataset.theme = resolved;
       if (this.toastEl) this.toastEl.dataset.theme = resolved;
+      if (this.popoverEl) this.popoverEl.dataset.theme = resolved;
       this.tooltip?.setTheme(resolved);
       return resolved;
     }
@@ -815,6 +940,7 @@ var __agySkillDeckBundle = (() => {
       if (this.mode === "deck" || this.mode === "edit") {
         this.positionPanel();
         this.updateOverflow();
+        if (this.openGroupId && this.popoverEl) this.positionGroupPopover();
       }
     }
     onGlobalKeyDown(event) {
@@ -833,11 +959,19 @@ var __agySkillDeckBundle = (() => {
         return;
       }
       if (this.mode !== "deck" || !this.panel) return;
+      if (event.key === "Escape" && this.openGroupId && !event.isComposing && event.keyCode !== 229) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        event.stopPropagation();
+        this.closeGroupPopover();
+        return;
+      }
       if (event.defaultPrevented) return;
       if (event.isComposing || event.keyCode === 229 || this.imeComposing) return;
       if (event.ctrlKey || event.altKey || event.metaKey || event.shiftKey) return;
       const key = typeof event.key === "string" ? event.key : "";
       if (key === "ArrowRight" || key === "ArrowLeft") {
+        if (this.openGroupId) this.closeGroupPopover();
         const cards = [...this.panel.querySelectorAll(".asd-deck .asd-card") || []];
         if (!cards.length) return;
         event.preventDefault();
@@ -851,6 +985,13 @@ var __agySkillDeckBundle = (() => {
       if (key === "Enter" && this.kbCardIndex >= 0) {
         const cards = [...this.panel.querySelectorAll(".asd-deck .asd-card") || []];
         const active = cards[this.kbCardIndex];
+        if (active?.dataset?.kind === "group" && active.dataset.groupId) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          event.stopPropagation();
+          this.openGroupPopover(active.dataset.groupId, active);
+          return;
+        }
         if (active?.dataset?.skillId) {
           event.preventDefault();
           event.stopImmediatePropagation();
@@ -882,19 +1023,33 @@ var __agySkillDeckBundle = (() => {
         target.scrollIntoView({ block: "nearest", inline: "nearest" });
       } catch {
       }
+      if (target.dataset.kind === "group" && target.dataset.groupId) {
+        const group = this.viewModel?.groupsById?.get(target.dataset.groupId);
+        if (group) this.tooltip?.show(target, this.groupTooltipData(group), this.groupTooltipMeta(group));
+        return;
+      }
       const skill = this.viewModel?.byId.get(target.dataset.skillId);
       if (skill) this.tooltip?.show(target, skill, this.tooltipMetaFor(skill.id));
     }
     handleSlotKey(index) {
       const skill = this.viewModel?.slots?.[index];
       if (!skill) {
+        const boundId = this.prefs?.quickSlots?.[index] || "";
+        if (boundId) {
+          this.nudgeSlotChip(`.asd-chip-unavailable[data-slot-index="${index}"]`);
+          this.showToast(`/${boundId} 当前对话状态暂不可用`);
+          return;
+        }
         this.nudgeEmptySlot(index);
         return;
       }
       this.chooseSkill(skill.id);
     }
     nudgeEmptySlot(index) {
-      const chip = this.shadow?.querySelector(`.asd-chip-empty[data-slot-index="${index}"]`);
+      this.nudgeSlotChip(`.asd-chip-empty[data-slot-index="${index}"]`);
+    }
+    nudgeSlotChip(selector) {
+      const chip = this.shadow?.querySelector(selector);
       if (!chip || typeof chip.animate !== "function") return;
       if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
       chip.animate(
@@ -959,6 +1114,30 @@ var __agySkillDeckBundle = (() => {
     isElementLaidOut(element) {
       const rect = element.getBoundingClientRect();
       return rect.width > 0 && rect.height > 0;
+    }
+    observeNativeMenu(menu) {
+      if (this.observedMenu === menu) return;
+      this.disconnectMenuObserver();
+      if (!menu || typeof MutationObserver !== "function") return;
+      this.observedMenu = menu;
+      this.menuObserver = new MutationObserver(() => {
+        if (!this.disposed && this.mode === "deck") this.scheduleSyncSoon();
+      });
+      try {
+        this.menuObserver.observe(menu, { childList: true, subtree: true });
+      } catch {
+        this.disconnectMenuObserver();
+      }
+    }
+    disconnectMenuObserver() {
+      if (this.menuObserver) {
+        try {
+          this.menuObserver.disconnect();
+        } catch {
+        }
+        this.menuObserver = null;
+      }
+      this.observedMenu = null;
     }
     hideNativeMenu(menu) {
       if (this.hiddenMenu?.element === menu) return;
@@ -1031,6 +1210,7 @@ var __agySkillDeckBundle = (() => {
         this.mode = "deck";
         this.tooltip.hide();
         this.hideNativeMenu(ctx.menu);
+        this.observeNativeMenu(ctx.menu);
         this.renderDeck();
         return;
       }
@@ -1038,6 +1218,7 @@ var __agySkillDeckBundle = (() => {
       this.anchor = ctx.anchor;
       this.menu = ctx.menu;
       this.hideNativeMenu(ctx.menu);
+      this.observeNativeMenu(ctx.menu);
       if (signature !== this.catalogSignature) {
         this.catalog = items;
         this.catalogSignature = signature;
@@ -1049,9 +1230,11 @@ var __agySkillDeckBundle = (() => {
     /** 收掉自定义层并恢复原生菜单可见性。返回是否真的从可见状态收起。 */
     leaveToIdle() {
       if (this.mode === "edit") return false;
-      const wasActive = this.mode === "deck" || Boolean(this.hiddenMenu) || Boolean(this.mount?.firstChild);
+      const wasActive = this.mode === "deck" || Boolean(this.hiddenMenu) || Boolean(this.mount?.firstChild) || Boolean(this.popoverEl);
       if (!wasActive) return false;
       this.mode = "idle";
+      this.closeGroupPopover();
+      this.disconnectMenuObserver();
       this.tooltip.hide();
       this.renderAbort?.abort();
       this.renderAbort = null;
@@ -1115,24 +1298,46 @@ var __agySkillDeckBundle = (() => {
       this.renderAbort?.abort();
       this.renderAbort = new AbortController();
       this.kbCardIndex = -1;
-      const vm = viewFor(this.catalog, this.prefs);
+      const prevOpenGroup = this.openGroupId;
+      this.closeGroupPopover();
+      const vm = viewFor(this.catalog, this.prefs, this.pluginSources);
       this.viewModel = vm;
       const recentList = filterDeckSkills(vm.bottom, "recent", this.prefs.usage);
       const pinnedList = filterDeckSkills(vm.bottom, "pinned", this.prefs.usage);
       if (this.deckFilter === "recent" && !recentList.length) this.deckFilter = "all";
       if (this.deckFilter === "pinned" && !pinnedList.length) this.deckFilter = "all";
-      const deckSkills = this.deckFilter === "recent" ? recentList : this.deckFilter === "pinned" ? pinnedList : vm.bottom;
       const slotsHtml = vm.slots.map((skill, index) => {
         if (skill) {
           const iconName = ICON_SET.has(skill.icon) ? skill.icon : "sparkles";
           return `<div class="asd-slot-wrap" data-slot-wrap="${index}"><button type="button" class="asd-chip" data-kind="quick" data-slot-index="${index}" data-skill-id="${esc(skill.id)}" data-asd-tooltip="1" aria-label="${esc(`槽位 ${index + 1}：${skill.name}`)}"><span class="asd-chip-icon">${iconSvg(iconName, 14)}</span><span class="asd-chip-label">${esc(skill.name)}</span></button><span class="asd-slot-number" aria-hidden="true">${index + 1}</span></div>`;
         }
+        const boundId = this.prefs?.quickSlots?.[index] || "";
+        if (boundId) {
+          const ovIcon = this.prefs?.iconOverrides?.[boundId];
+          const iconName = ovIcon && ICON_SET.has(ovIcon) ? ovIcon : defaultIconFor(boundId, { presetSkills: PRESET_SKILLS, iconNames: ICON_SET });
+          return `<div class="asd-slot-wrap" data-slot-wrap="${index}"><button type="button" class="asd-chip asd-chip-unavailable" data-kind="quick-unavailable" data-slot-index="${index}" data-skill-id="${esc(boundId)}" data-asd-tooltip="1" aria-label="${esc(`槽位 ${index + 1}：${boundId}（当前暂不可用）`)}"><span class="asd-chip-icon">${iconSvg(iconName, 14)}</span><span class="asd-chip-label">${esc(boundId)}</span></button><span class="asd-slot-number" aria-hidden="true">${index + 1}</span></div>`;
+        }
         return `<div class="asd-slot-wrap" data-slot-wrap="${index}"><button type="button" class="asd-chip asd-chip-empty" data-kind="quick-empty" data-slot-index="${index}" aria-label="${esc(`空槽位 ${index + 1}，点击编辑绑定`)}"><span class="asd-chip-plus">${uiIconSvg("plus", 12)}</span></button><span class="asd-slot-number" aria-hidden="true">${index + 1}</span></div>`;
       }).join("");
-      const cardsHtml = deckSkills.map((skill) => {
-        const iconName = ICON_SET.has(skill.icon) ? skill.icon : "sparkles";
-        return `<button type="button" class="asd-card" data-kind="card" data-skill-id="${esc(skill.id)}" data-asd-tooltip="1" aria-label="${esc(`${skill.name}${skill.description ? "：" + skill.description : ""}`)}"><span class="asd-card-icon">${iconSvg(iconName, 19)}</span><span class="asd-card-name">${esc(skill.name)}</span></button>`;
-      }).join("");
+      let cardsHtml = "";
+      if (this.deckFilter === "all") {
+        cardsHtml = vm.deckItems.map((item) => {
+          if (item.type === "group") {
+            const group = item.group;
+            const iconName2 = ICON_SET.has(group.icon) ? group.icon : "layers";
+            return `<button type="button" class="asd-card asd-card-group" data-kind="group" data-group-id="${esc(group.id)}" data-asd-tooltip="1" aria-haspopup="dialog" aria-expanded="false" aria-label="${esc(`${group.name}（${group.skills.length} 项）`)}"><span class="asd-card-badge">${group.skills.length}</span><span class="asd-card-icon">${iconSvg(iconName2, 19)}</span><span class="asd-card-name">${esc(group.name)}</span></button>`;
+          }
+          const skill = item.skill;
+          const iconName = ICON_SET.has(skill.icon) ? skill.icon : "sparkles";
+          return `<button type="button" class="asd-card" data-kind="card" data-skill-id="${esc(skill.id)}" data-asd-tooltip="1" aria-label="${esc(`${skill.name}${skill.description ? "：" + skill.description : ""}`)}"><span class="asd-card-icon">${iconSvg(iconName, 19)}</span><span class="asd-card-name">${esc(skill.name)}</span></button>`;
+        }).join("");
+      } else {
+        const deckSkills = this.deckFilter === "recent" ? recentList : pinnedList;
+        cardsHtml = deckSkills.map((skill) => {
+          const iconName = ICON_SET.has(skill.icon) ? skill.icon : "sparkles";
+          return `<button type="button" class="asd-card" data-kind="card" data-skill-id="${esc(skill.id)}" data-asd-tooltip="1" aria-label="${esc(`${skill.name}${skill.description ? "：" + skill.description : ""}`)}"><span class="asd-card-icon">${iconSvg(iconName, 19)}</span><span class="asd-card-name">${esc(skill.name)}</span></button>`;
+        }).join("");
+      }
       const showTabs = recentList.length > 0 || pinnedList.length > 0;
       const tabsHtml = showTabs ? `<div class="asd-deck-tabs" role="tablist" aria-label="筛选横滑区"><button type="button" role="tab" class="asd-tab-btn${this.deckFilter === "all" ? " is-active" : ""}" data-action="deck-filter" data-filter="all" aria-selected="${this.deckFilter === "all"}">全部</button><button type="button" role="tab" class="asd-tab-btn${this.deckFilter === "recent" ? " is-active" : ""}" data-action="deck-filter" data-filter="recent" aria-selected="${this.deckFilter === "recent"}"${recentList.length ? "" : " disabled"}>最近</button><button type="button" role="tab" class="asd-tab-btn${this.deckFilter === "pinned" ? " is-active" : ""}" data-action="deck-filter" data-filter="pinned" aria-selected="${this.deckFilter === "pinned"}"${pinnedList.length ? "" : " disabled"}>置顶</button></div>` : "";
       this.mount.innerHTML = `<section class="asd-panel asd-panel-deck" role="dialog" aria-label="Skill 图块选择面板"><header class="asd-header"><div class="asd-header-left"><button type="button" class="asd-edit-btn" data-action="edit"><span class="asd-btn-icon">${uiIconSvg("pencil", 14)}</span><span>skill编辑</span></button>` + tabsHtml + `</div><span class="asd-hint">1–9 快捷输入 · ←/→ 浏览</span></header><div class="asd-divider" role="separator"></div><div class="asd-slots-region" data-asd-scroll-region="slots"><div class="asd-scroll-clip"><div class="asd-slots" data-asd-scroller role="group" aria-label="快捷槽位">${slotsHtml}</div><button type="button" class="asd-fade asd-fade-left" data-action="page-left" aria-label="向左滚动快捷槽位" hidden><span class="asd-fade-icon">${uiIconSvg("chevron-left", 14)}</span></button><button type="button" class="asd-fade asd-fade-right" data-action="page-right" aria-label="向右滚动快捷槽位" hidden><span class="asd-fade-icon">${uiIconSvg("chevron-right", 14)}</span></button></div><div class="asd-scrollbar" data-asd-scrollbar aria-hidden="true" hidden><div class="asd-scroll-thumb" data-asd-thumb></div></div></div><div class="asd-divider" role="separator"></div><div class="asd-deck" data-asd-scroll-region="deck"><div class="asd-scroll-clip"><div class="asd-scroller" data-asd-scroller role="group" aria-label="其他 Skill">${cardsHtml || '<div class="asd-deck-empty">其余 Skill 将在这里出现</div>'}</div><button type="button" class="asd-fade asd-fade-left" data-action="page-left" aria-label="向左翻页" hidden><span class="asd-fade-icon">${uiIconSvg("chevron-left", 14)}</span></button><button type="button" class="asd-fade asd-fade-right" data-action="page-right" aria-label="向右翻页" hidden><span class="asd-fade-icon">${uiIconSvg("chevron-right", 14)}</span></button></div><div class="asd-scrollbar" data-asd-scrollbar aria-hidden="true" hidden><div class="asd-scroll-thumb" data-asd-thumb></div></div></div></section>`;
@@ -1145,20 +1350,106 @@ var __agySkillDeckBundle = (() => {
       this.tooltip.hide();
       this.positionPanel();
       this.updateOverflow();
+      if (this.deckFilter === "all" && prevOpenGroup && vm.groupsById.has(prevOpenGroup)) {
+        const card = this.panel.querySelector(`.asd-card-group[data-group-id="${prevOpenGroup.replace(/"/g, '\\"')}"]`);
+        if (card) this.openGroupPopover(prevOpenGroup, card);
+      }
       if (typeof requestAnimationFrame === "function") {
         requestAnimationFrame(() => {
           if (!this.disposed && this.mode === "deck" && this.panel) {
             this.positionPanel();
             this.updateOverflow();
+            if (this.openGroupId && this.popoverEl) this.positionGroupPopover();
           }
         });
       }
+    }
+    groupTooltipData(group) {
+      const names = (group.skills || []).slice(0, 5).map((s) => s.name);
+      const more = (group.skills || []).length > 5 ? ` 等 ${group.skills.length} 项` : "";
+      return {
+        name: group.name,
+        description: names.length ? `包含：${names.join("、")}${more}` : "暂无可见 Skill"
+      };
+    }
+    groupTooltipMeta(group) {
+      return `${group.kind === "plugin" ? "插件组" : "自定义组"} · ${(group.skills || []).length} 项`;
+    }
+    openGroupPopover(groupId, anchorCard) {
+      const group = this.viewModel?.groupsById?.get(groupId);
+      if (!group || !this.shadow || !anchorCard) return;
+      if (this.openGroupId === groupId && this.popoverEl) {
+        this.closeGroupPopover();
+        return;
+      }
+      this.closeGroupPopover();
+      this.tooltip?.hide();
+      const iconName = ICON_SET.has(group.icon) ? group.icon : "layers";
+      const itemsHtml = group.skills.map((skill) => {
+        const sIcon = ICON_SET.has(skill.icon) ? skill.icon : "sparkles";
+        return `<button type="button" class="asd-group-item" data-kind="group-skill" data-skill-id="${esc(skill.id)}" data-asd-tooltip="1" aria-label="${esc(`${skill.name}${skill.description ? "：" + skill.description : ""}`)}"><span class="asd-group-item-icon">${iconSvg(sIcon, 15)}</span><span class="asd-group-item-name">${esc(skill.name)}</span></button>`;
+      }).join("");
+      const pop = document.createElement("div");
+      pop.className = "asd-group-popover";
+      pop.setAttribute("role", "dialog");
+      pop.setAttribute("aria-label", group.name);
+      pop.dataset.groupId = groupId;
+      pop.dataset.theme = this.resolveTheme(this.prefs?.theme);
+      pop.innerHTML = `<div class="asd-group-popover-head"><span class="asd-group-popover-icon">${iconSvg(iconName, 15)}</span><span class="asd-group-popover-title">${esc(group.name)}</span><span class="asd-group-popover-count">${group.skills.length}</span><button type="button" class="asd-group-popover-close" data-action="close-group-popover" aria-label="关闭分组">${uiIconSvg("close", 13)}</button></div><div class="asd-group-grid" role="group" aria-label="${esc(group.name)} 内的 Skill">${itemsHtml}</div>`;
+      this.shadow.appendChild(pop);
+      this.popoverEl = pop;
+      this.openGroupId = groupId;
+      this.popoverAnchor = anchorCard;
+      anchorCard.classList.add("is-popover-open");
+      anchorCard.setAttribute("aria-expanded", "true");
+      this.positionGroupPopover();
+    }
+    positionGroupPopover() {
+      const pop = this.popoverEl;
+      const anchor = this.popoverAnchor;
+      if (!pop || !anchor || !anchor.isConnected) return;
+      const rect = anchor.getBoundingClientRect();
+      const margin = 8;
+      const gap = 8;
+      const width = pop.offsetWidth || 344;
+      const height = pop.offsetHeight || 160;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      let left = Math.round(rect.left + (rect.width - width) / 2);
+      left = Math.max(margin, Math.min(left, vw - width - margin));
+      let top = Math.round(rect.top - gap - height);
+      if (top < margin) {
+        const below = Math.round(rect.bottom + gap);
+        top = below + height <= vh - margin ? below : Math.max(margin, vh - height - margin);
+      }
+      pop.style.left = `${left}px`;
+      pop.style.top = `${top}px`;
+    }
+    closeGroupPopover() {
+      if (this.popoverAnchor) {
+        try {
+          this.popoverAnchor.classList.remove("is-popover-open");
+          this.popoverAnchor.setAttribute("aria-expanded", "false");
+        } catch {
+        }
+        this.popoverAnchor = null;
+      }
+      if (this.popoverEl) {
+        try {
+          this.popoverEl.remove();
+        } catch {
+        }
+        this.popoverEl = null;
+      }
+      this.openGroupId = null;
+      this.tooltip?.hide();
     }
     bindHorizontalScroller(region, signal) {
       const scroller = region?.querySelector("[data-asd-scroller]");
       if (!scroller) return;
       scroller.addEventListener("scroll", () => {
         this.tooltip.hide();
+        if (this.openGroupId && region.dataset.asdScrollRegion === "deck") this.closeGroupPopover();
         this.updateRegionOverflow(region);
       }, { signal, passive: true });
       scroller.addEventListener("wheel", (event) => this.onRegionWheel(event, scroller), { signal, passive: false });
@@ -1266,6 +1557,22 @@ var __agySkillDeckBundle = (() => {
       if (this.disposed || this.mode !== "deck") return;
       const tile = this.findTooltipTile(event.target);
       if (!tile) return;
+      const kind = tile.dataset.kind;
+      if (kind === "group") {
+        const group = this.viewModel?.groupsById?.get(tile.dataset.groupId);
+        if (group) this.tooltip.request(tile, this.groupTooltipData(group), this.groupTooltipMeta(group));
+        return;
+      }
+      if (kind === "quick-unavailable") {
+        const skillId = tile.dataset.skillId || "";
+        const idx = Number(tile.dataset.slotIndex);
+        this.tooltip.request(
+          tile,
+          { name: skillId, description: "当前对话状态暂不可用（宿主原生菜单未提供）" },
+          `键 ${idx + 1} · 暂不可用`
+        );
+        return;
+      }
       const skill = this.viewModel?.byId.get(tile.dataset.skillId);
       if (skill) this.tooltip.request(tile, skill, this.tooltipMetaFor(skill.id));
     }
@@ -1285,6 +1592,10 @@ var __agySkillDeckBundle = (() => {
       if (this.mode === "deck") {
         if (actionElement) {
           const action = actionElement.dataset.action;
+          if (action === "close-group-popover") {
+            this.closeGroupPopover();
+            return;
+          }
           if (action === "edit") {
             this.enterEdit();
             return;
@@ -1298,19 +1609,42 @@ var __agySkillDeckBundle = (() => {
             return;
           }
           if (action === "page-left") {
+            this.closeGroupPopover();
             this.pageRegion(actionElement.closest("[data-asd-scroll-region]"), -1);
             return;
           }
           if (action === "page-right") {
+            this.closeGroupPopover();
             this.pageRegion(actionElement.closest("[data-asd-scroll-region]"), 1);
             return;
           }
+        }
+        const groupSkill = target.closest('[data-kind="group-skill"]');
+        if (groupSkill && groupSkill.dataset.skillId) {
+          this.chooseSkill(groupSkill.dataset.skillId);
+          return;
+        }
+        const groupCard = target.closest('[data-kind="group"]');
+        if (groupCard && groupCard.dataset.groupId) {
+          this.openGroupPopover(groupCard.dataset.groupId, groupCard);
+          return;
+        }
+        if (this.openGroupId && !target.closest(".asd-group-popover")) {
+          this.closeGroupPopover();
         }
         const quick = target.closest('[data-kind="quick"]');
         if (quick) {
           const index = Number(quick.dataset.slotIndex);
           const skill = this.viewModel?.slots?.[index];
           if (skill) this.chooseSkill(skill.id);
+          return;
+        }
+        const unavailable = target.closest('[data-kind="quick-unavailable"]');
+        if (unavailable) {
+          const idx = Number(unavailable.dataset.slotIndex);
+          const bid = unavailable.dataset.skillId || this.prefs?.quickSlots?.[idx] || "";
+          this.nudgeSlotChip(`.asd-chip-unavailable[data-slot-index="${idx}"]`);
+          if (bid) this.showToast(`/${bid} 当前对话状态暂不可用`);
           return;
         }
         const empty = target.closest('[data-kind="quick-empty"]');
@@ -1329,6 +1663,8 @@ var __agySkillDeckBundle = (() => {
     // -------------------------------------------------------------------------
     enterEdit(preferredSlot) {
       if (this.mode !== "deck" || !this.panel) return;
+      this.closeGroupPopover();
+      this.disconnectMenuObserver();
       this.tooltip.hide();
       this.renderAbort?.abort();
       this.editAbort?.abort();
@@ -1345,8 +1681,11 @@ var __agySkillDeckBundle = (() => {
       this.mode = "edit";
       this.editState = {
         draft,
+        activeTab: "slots",
         selectedSlot: index,
         selectedSkillId: exists ? bound : null,
+        selectedOrderKey: null,
+        groupSkillQuery: "",
         searchQuery: "",
         saving: false,
         status: { kind: "", text: "" }
@@ -1364,10 +1703,31 @@ var __agySkillDeckBundle = (() => {
       }
     }
     editViewModel() {
-      return viewFor(this.catalog, this.editState.draft);
+      return viewFor(this.catalog, this.editState.draft, this.pluginSources);
+    }
+    buildEditOrderItems(vm) {
+      const items = (vm.deckItems || []).slice();
+      const present = new Set(items.map((item) => item.key));
+      for (const cg of this.editState?.draft?.customGroups || []) {
+        const key = `group:${cg.id}`;
+        if (present.has(key)) continue;
+        const group = {
+          id: cg.id,
+          kind: "custom",
+          name: cg.name,
+          defaultName: cg.name,
+          icon: ICON_SET.has(cg.icon) ? cg.icon : "layers",
+          iconOverridden: false,
+          nameOverridden: false,
+          skills: []
+        };
+        items.push({ key, type: "group", group });
+        present.add(key);
+      }
+      return items;
     }
     renderEditShell() {
-      this.mount.innerHTML = `<section class="asd-panel asd-panel-edit" role="dialog" aria-label="Skill 编辑"><header class="asd-header"><button type="button" class="asd-header-btn" data-action="edit-cancel"><span class="asd-btn-icon">${uiIconSvg("close", 14)}</span><span>取消</span></button><div class="asd-header-right"><span class="asd-edit-status" data-edit-status data-kind=""></span><button type="button" class="asd-header-btn is-primary" data-action="edit-done"><span class="asd-btn-icon">${uiIconSvg("check", 14)}</span><span>完成编辑</span></button></div></header><div class="asd-divider" role="separator"></div><div class="asd-edit-slot-region"><div class="asd-slots-region" data-asd-scroll-region="edit-slots"><div class="asd-scroll-clip"><div class="asd-edit-slots" data-asd-scroller role="group" aria-label="快捷槽位，点击选中"></div><button type="button" class="asd-fade asd-fade-left" data-action="page-left" aria-label="向左滚动快捷槽位" hidden><span class="asd-fade-icon">${uiIconSvg("chevron-left", 14)}</span></button><button type="button" class="asd-fade asd-fade-right" data-action="page-right" aria-label="向右滚动快捷槽位" hidden><span class="asd-fade-icon">${uiIconSvg("chevron-right", 14)}</span></button></div><div class="asd-scrollbar" data-asd-scrollbar aria-hidden="true" hidden><div class="asd-scroll-thumb" data-asd-thumb></div></div></div><div class="asd-slot-tools"></div></div><div class="asd-divider" role="separator"></div><div class="asd-edit-toolbar"><div class="asd-search-box"><span class="asd-search-icon">${uiIconSvg("search", 14)}</span><input class="asd-search-input" type="text" role="searchbox" aria-label="搜索 Skill" placeholder="搜索 Skill…" autocomplete="off" autocapitalize="off" spellcheck="false"></div><span class="asd-count" data-edit-count></span></div><div class="asd-edit-body"><div class="asd-skill-list" role="listbox" aria-label="全部 Skill"></div><div class="asd-detail"></div></div><footer class="asd-edit-footer"><span class="asd-footer-meta">v${esc(ENGINE_VERSION)} · 已同步 ${this.catalog.length} 项 · 可拖动槽位排序</span><span class="asd-footer-actions"><button type="button" class="asd-text-btn" data-action="cycle-theme">外观：${this.themeLabel(this.editState.draft.theme)}</button><button type="button" class="asd-text-btn" data-action="reset-slots">恢复默认槽位</button><button type="button" class="asd-text-btn" data-action="export-prefs">导出偏好</button></span></footer></section>`;
+      this.mount.innerHTML = `<section class="asd-panel asd-panel-edit" role="dialog" aria-label="Skill 编辑"><header class="asd-header"><div class="asd-header-left"><button type="button" class="asd-header-btn" data-action="edit-cancel"><span class="asd-btn-icon">${uiIconSvg("close", 14)}</span><span>取消</span></button><div class="asd-edit-tabs" role="tablist" aria-label="编辑页签"><button type="button" role="tab" class="asd-tab-btn is-active" data-action="edit-tab" data-tab="slots" aria-selected="true">槽位与技能</button><button type="button" role="tab" class="asd-tab-btn" data-action="edit-tab" data-tab="groups" aria-selected="false">分组与排序</button></div></div><div class="asd-header-right"><span class="asd-edit-status" data-edit-status data-kind=""></span><button type="button" class="asd-header-btn is-primary" data-action="edit-done"><span class="asd-btn-icon">${uiIconSvg("check", 14)}</span><span>完成编辑</span></button></div></header><div class="asd-divider" role="separator"></div><div class="asd-edit-slots-view"><div class="asd-edit-slot-region"><div class="asd-slots-region" data-asd-scroll-region="edit-slots"><div class="asd-scroll-clip"><div class="asd-edit-slots" data-asd-scroller role="group" aria-label="快捷槽位，点击选中"></div><button type="button" class="asd-fade asd-fade-left" data-action="page-left" aria-label="向左滚动快捷槽位" hidden><span class="asd-fade-icon">${uiIconSvg("chevron-left", 14)}</span></button><button type="button" class="asd-fade asd-fade-right" data-action="page-right" aria-label="向右滚动快捷槽位" hidden><span class="asd-fade-icon">${uiIconSvg("chevron-right", 14)}</span></button></div><div class="asd-scrollbar" data-asd-scrollbar aria-hidden="true" hidden><div class="asd-scroll-thumb" data-asd-thumb></div></div></div><div class="asd-slot-tools"></div></div><div class="asd-divider" role="separator"></div><div class="asd-edit-toolbar"><div class="asd-search-box"><span class="asd-search-icon">${uiIconSvg("search", 14)}</span><input class="asd-search-input" type="text" role="searchbox" aria-label="搜索 Skill" placeholder="搜索 Skill…" autocomplete="off" autocapitalize="off" spellcheck="false"></div><span class="asd-count" data-edit-count></span></div><div class="asd-edit-body"><div class="asd-skill-list" role="listbox" aria-label="全部 Skill"></div><div class="asd-detail"></div></div></div><div class="asd-edit-groups-view" hidden></div><footer class="asd-edit-footer"><span class="asd-footer-meta">v${esc(ENGINE_VERSION)} · 已同步 ${this.catalog.length} 项 · 可拖动槽位或分组排序</span><span class="asd-footer-actions"><button type="button" class="asd-text-btn" data-action="cycle-theme">外观：${this.themeLabel(this.editState.draft.theme)}</button><button type="button" class="asd-text-btn" data-action="reset-slots">恢复默认槽位</button><button type="button" class="asd-text-btn" data-action="export-prefs">导出偏好</button></span></footer></section>`;
       this.panel = this.shadow.querySelector(".asd-panel");
       this.applyTheme(this.editState.draft.theme);
       this.scroller = null;
@@ -1383,7 +1743,141 @@ var __agySkillDeckBundle = (() => {
       this.renderEditSlots();
       this.renderEditList();
       this.renderEditDetail();
+      this.syncEditTabVisibility();
       this.updateEditStatus();
+    }
+    syncEditTabVisibility() {
+      const state = this.editState;
+      if (!state || !this.panel) return;
+      const slotsView = this.panel.querySelector(".asd-edit-slots-view");
+      const groupsView = this.panel.querySelector(".asd-edit-groups-view");
+      const isGroups = state.activeTab === "groups";
+      if (slotsView) slotsView.hidden = isGroups;
+      if (groupsView) groupsView.hidden = !isGroups;
+      for (const btn of this.panel.querySelectorAll('[data-action="edit-tab"]')) {
+        const active = btn.dataset.tab === state.activeTab;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-selected", String(active));
+      }
+      if (isGroups) this.renderEditGroupsView();
+      this.positionPanel();
+    }
+    renderEditGroupsView() {
+      const state = this.editState;
+      const host = this.panel?.querySelector(".asd-edit-groups-view");
+      if (!state || !host) return;
+      const vm = this.editViewModel();
+      const items = this.buildEditOrderItems(vm);
+      if (!state.selectedOrderKey || !items.some((i) => i.key === state.selectedOrderKey)) {
+        state.selectedOrderKey = items[0]?.key || null;
+      }
+      const hasOrder = (state.draft.deckOrder || []).length > 0;
+      const rowsHtml = items.map((item, idx) => {
+        const selected = item.key === state.selectedOrderKey;
+        const isGroup = item.type === "group";
+        const label = isGroup ? item.group.name : item.skill.name;
+        const iconName = isGroup ? ICON_SET.has(item.group.icon) ? item.group.icon : "layers" : ICON_SET.has(item.skill.icon) ? item.skill.icon : "sparkles";
+        const flag = isGroup ? item.group.kind === "custom" ? `自定义组 · ${item.group.skills.length}` : `插件组 · ${item.group.skills.length}` : "Skill";
+        return `<div class="asd-order-row${selected ? " is-selected" : ""}" draggable="true" data-order-key="${esc(item.key)}"><button type="button" class="asd-order-row-main" data-action="select-order-item" data-order-key="${esc(item.key)}"><span class="asd-order-row-icon">${iconSvg(iconName, 14)}</span><span class="asd-order-row-name">${esc(label)}</span><span class="asd-skill-flag">${esc(flag)}</span></button><span class="asd-order-row-actions"><button type="button" class="asd-order-move-btn" data-action="order-up" data-order-key="${esc(item.key)}" aria-label="上移"${idx === 0 ? " disabled" : ""}>↑</button><button type="button" class="asd-order-move-btn" data-action="order-down" data-order-key="${esc(item.key)}" aria-label="下移"${idx === items.length - 1 ? " disabled" : ""}>↓</button></span></div>`;
+      }).join("");
+      host.innerHTML = `<div class="asd-groups-toolbar"><div class="asd-groups-toolbar-left"><button type="button" class="asd-mini-btn" data-action="create-group"><span class="asd-mini-icon">${uiIconSvg("plus", 11)}</span>新建分组</button><button type="button" class="asd-mini-btn" data-action="reset-deck-order"${hasOrder ? "" : " disabled"}>重置排序</button></div><span class="asd-count">底部共 ${items.length} 项 · 拖拽或点箭头调整顺序</span></div><div class="asd-groups-body"><div class="asd-order-list" role="listbox" aria-label="底部 Skill 与分组顺序">${rowsHtml || '<div class="asd-list-empty">暂无底部 Skill 或分组</div>'}</div><div class="asd-group-editor"></div></div>`;
+      this.renderGroupEditorPanel(vm, items);
+    }
+    renderGroupEditorPanel(vm, items) {
+      const state = this.editState;
+      const editor = this.panel?.querySelector(".asd-group-editor");
+      if (!state || !editor) return;
+      const item = items.find((i) => i.key === state.selectedOrderKey);
+      if (!item) {
+        editor.innerHTML = '<div class="asd-detail-empty">点击「新建分组」，或从左侧选择一项进行编辑</div>';
+        return;
+      }
+      if (item.type === "group" && item.group.kind === "custom") {
+        const cg = state.draft.customGroups.find((g) => g.id === item.group.id);
+        if (!cg) {
+          editor.innerHTML = '<div class="asd-detail-empty">未找到该自定义分组</div>';
+          return;
+        }
+        const iconButtons = ICON_ENTRIES.map(({ name, label }) => {
+          const active = cg.icon === name ? " is-selected" : "";
+          return `<button type="button" class="asd-icon-btn${active}" data-action="pick-group-icon" data-icon="${name}" title="${esc(label)}" aria-pressed="${cg.icon === name}">${iconSvg(name, 16)}</button>`;
+        }).join("");
+        const q = (state.groupSkillQuery || "").trim().toLowerCase();
+        const available = vm.all.filter((s) => !s.hidden && (!q || `${s.id} ${s.name}`.toLowerCase().includes(q)));
+        const inThis = new Set(cg.skills || []);
+        const otherGroupMap = /* @__PURE__ */ new Map();
+        for (const og of state.draft.customGroups) {
+          if (og.id === cg.id) continue;
+          for (const sid of og.skills || []) otherGroupMap.set(sid, og.name);
+        }
+        const memberRows = available.map((s) => {
+          const checked = inThis.has(s.id);
+          const otherName = otherGroupMap.get(s.id);
+          const isBound = vm.boundIds.has(s.id);
+          const tag = isBound ? '<span class="asd-skill-flag">快捷槽位</span>' : otherName ? `<span class="asd-skill-flag">${esc(otherName)}</span>` : "";
+          return `<label class="asd-member-row"><input type="checkbox" data-action="toggle-group-skill" data-skill-id="${esc(s.id)}"${checked ? " checked" : ""}><span class="asd-member-name">${esc(s.name)}</span>${tag}</label>`;
+        }).join("");
+        editor.innerHTML = `<div class="asd-detail-head"><span class="asd-detail-icon">${iconSvg(ICON_SET.has(cg.icon) ? cg.icon : "layers", 16)}</span><span class="asd-detail-name">自定义分组</span><span class="asd-detail-bound">${inThis.size} 项</span></div><div class="asd-detail-label-row"><label class="asd-detail-label" for="asd-group-name-input">分组名称</label></div><input id="asd-group-name-input" class="asd-text-input" type="text" maxlength="40" placeholder="输入分组名称" value="${esc(cg.name)}" autocomplete="off" spellcheck="false"><div class="asd-detail-label-row"><span class="asd-detail-label">分组图标</span></div><div class="asd-icon-grid" role="group" aria-label="选择分组图标">${iconButtons}</div><div class="asd-detail-label-row"><span class="asd-detail-label">包含的 Skill</span></div><input class="asd-text-input asd-member-search" type="text" placeholder="搜索要加入的 Skill…" value="${esc(state.groupSkillQuery || "")}" autocomplete="off" spellcheck="false"><div class="asd-member-list">${memberRows || '<div class="asd-list-empty">无匹配 Skill</div>'}</div><button type="button" class="asd-danger-btn" data-action="delete-group">${uiIconSvg("trash", 13)}删除此分组</button>`;
+        const nameInput = editor.querySelector("#asd-group-name-input");
+        nameInput?.addEventListener("input", (event) => {
+          const val = event.target.value.replace(/\r?\n/g, " ");
+          cg.name = val;
+          const rowName = this.panel?.querySelector(`.asd-order-row[data-order-key="${item.key.replace(/"/g, '\\"')}"] .asd-order-row-name`);
+          if (rowName) rowName.textContent = val.trim() || "未命名分组";
+        }, { signal: this.editAbort.signal });
+        const searchInput = editor.querySelector(".asd-member-search");
+        searchInput?.addEventListener("input", (event) => {
+          state.groupSkillQuery = event.target.value;
+          const list = editor.querySelector(".asd-member-list");
+          if (!list) return;
+          const kw = state.groupSkillQuery.trim().toLowerCase();
+          const filtered = vm.all.filter((s) => !s.hidden && (!kw || `${s.id} ${s.name}`.toLowerCase().includes(kw)));
+          list.innerHTML = filtered.map((s) => {
+            const checked = inThis.has(s.id);
+            const otherName = otherGroupMap.get(s.id);
+            const isBound = vm.boundIds.has(s.id);
+            const tag = isBound ? '<span class="asd-skill-flag">快捷槽位</span>' : otherName ? `<span class="asd-skill-flag">${esc(otherName)}</span>` : "";
+            return `<label class="asd-member-row"><input type="checkbox" data-action="toggle-group-skill" data-skill-id="${esc(s.id)}"${checked ? " checked" : ""}><span class="asd-member-name">${esc(s.name)}</span>${tag}</label>`;
+          }).join("") || '<div class="asd-list-empty">无匹配 Skill</div>';
+        }, { signal: this.editAbort.signal });
+        return;
+      }
+      if (item.type === "group" && item.group.kind === "plugin") {
+        const g = item.group;
+        const ov = state.draft.pluginGroupOverrides[g.id] || {};
+        const iconButtons = ICON_ENTRIES.map(({ name, label }) => {
+          const active = g.icon === name ? " is-selected" : "";
+          return `<button type="button" class="asd-icon-btn${active}" data-action="pick-plugin-group-icon" data-icon="${name}" title="${esc(label)}" aria-pressed="${g.icon === name}">${iconSvg(name, 16)}</button>`;
+        }).join("");
+        const chips = g.skills.map((s) => `<span class="asd-readonly-chip">${esc(s.name)}</span>`).join("");
+        editor.innerHTML = `<div class="asd-detail-head"><span class="asd-detail-icon">${iconSvg(g.icon, 16)}</span><span class="asd-detail-name">自动插件组</span><span class="asd-detail-bound">${g.skills.length} 项</span></div><div class="asd-detail-label-row"><label class="asd-detail-label" for="asd-plugin-group-name-input">显示名称</label>${ov.name ? '<button type="button" class="asd-text-btn" data-action="reset-plugin-group-name">恢复默认名称</button>' : ""}</div><input id="asd-plugin-group-name-input" class="asd-text-input" type="text" maxlength="40" placeholder="${esc(g.defaultName)}" value="${esc(ov.name || "")}" autocomplete="off" spellcheck="false"><div class="asd-detail-label-row"><span class="asd-detail-label">分组图标</span>${ov.icon ? '<button type="button" class="asd-text-btn" data-action="reset-plugin-group-icon">恢复默认图标</button>' : ""}</div><div class="asd-icon-grid" role="group" aria-label="选择插件组图标">${iconButtons}</div><div class="asd-detail-label-row"><span class="asd-detail-label">自动收录的 Skill（来源：${esc(g.defaultName)}）</span></div><div class="asd-readonly-chips">${chips}</div>`;
+        const nameInput = editor.querySelector("#asd-plugin-group-name-input");
+        nameInput?.addEventListener("input", (event) => {
+          const val = event.target.value.replace(/\r?\n/g, " ").trim();
+          if (!state.draft.pluginGroupOverrides[g.id]) state.draft.pluginGroupOverrides[g.id] = {};
+          if (val) state.draft.pluginGroupOverrides[g.id].name = val;
+          else delete state.draft.pluginGroupOverrides[g.id].name;
+          if (!Object.keys(state.draft.pluginGroupOverrides[g.id]).length) delete state.draft.pluginGroupOverrides[g.id];
+          const rowName = this.panel?.querySelector(`.asd-order-row[data-order-key="${item.key.replace(/"/g, '\\"')}"] .asd-order-row-name`);
+          if (rowName) rowName.textContent = val || g.defaultName;
+        }, { signal: this.editAbort.signal });
+        return;
+      }
+      const skill = item.skill;
+      const groupBtns = (state.draft.customGroups || []).map((cg) => `<button type="button" class="asd-mini-btn" data-action="add-skill-to-group" data-group-id="${esc(cg.id)}" data-skill-id="${esc(skill.id)}">加入「${esc(cg.name || "未命名")}」</button>`).join("");
+      editor.innerHTML = `<div class="asd-detail-head"><span class="asd-detail-icon">${iconSvg(skill.icon, 16)}</span><span class="asd-detail-name">${esc(skill.name)}</span><span class="asd-detail-bound">Skill</span></div><div class="asd-skill-row-desc" style="white-space:normal;overflow:visible;">${esc(skill.description || "暂无说明")}</div><div class="asd-detail-label-row" style="margin-top:6px;"><span class="asd-detail-label">移动到自定义分组</span></div><div class="asd-readonly-chips">${groupBtns || '<span class="asd-detail-label">还没有自定义分组</span>'}</div><button type="button" class="asd-bind-btn" data-action="create-group-with-skill" data-skill-id="${esc(skill.id)}">新建分组并加入此 Skill</button>`;
+    }
+    moveDeckOrderItem(fromKey, toIndex) {
+      const state = this.editState;
+      if (!state) return;
+      const vm = this.editViewModel();
+      const order = this.buildEditOrderItems(vm).map((i) => i.key);
+      const fromIndex = order.indexOf(fromKey);
+      if (fromIndex < 0 || toIndex < 0 || toIndex >= order.length || fromIndex === toIndex) return;
+      const [moved] = order.splice(fromIndex, 1);
+      order.splice(toIndex, 0, moved);
+      state.draft.deckOrder = order;
+      this.renderEditGroupsView();
     }
     renderEditSlots() {
       const state = this.editState;
@@ -1419,6 +1913,16 @@ var __agySkillDeckBundle = (() => {
     }
     onSlotDragStart(event) {
       if (this.mode !== "edit" || !this.editState || this.editState.saving) return;
+      const orderRow = event.target?.closest?.("[data-order-key]");
+      if (orderRow && this.editState.activeTab === "groups") {
+        this.dragOrderKey = orderRow.dataset.orderKey;
+        try {
+          event.dataTransfer.effectAllowed = "move";
+          event.dataTransfer.setData("text/plain", this.dragOrderKey);
+        } catch {
+        }
+        return;
+      }
       const wrap = event.target?.closest?.("[data-edit-slot-wrap]");
       if (!wrap) return;
       const index = Number(wrap.dataset.slotIndex);
@@ -1431,7 +1935,16 @@ var __agySkillDeckBundle = (() => {
       }
     }
     onSlotDragOver(event) {
-      if (this.mode !== "edit" || this.dragSlotIndex < 0) return;
+      if (this.mode !== "edit") return;
+      if (this.dragOrderKey) {
+        const orderRow = event.target?.closest?.("[data-order-key]");
+        if (!orderRow) return;
+        event.preventDefault();
+        for (const el of this.panel?.querySelectorAll(".is-drag-over") || []) el.classList.remove("is-drag-over");
+        orderRow.classList.add("is-drag-over");
+        return;
+      }
+      if (this.dragSlotIndex < 0) return;
       const wrap = event.target?.closest?.("[data-edit-slot-wrap]");
       if (!wrap) return;
       event.preventDefault();
@@ -1439,11 +1952,26 @@ var __agySkillDeckBundle = (() => {
       wrap.classList.add("is-drag-over");
     }
     onSlotDragLeave(event) {
-      const wrap = event.target?.closest?.("[data-edit-slot-wrap]");
-      if (wrap && !wrap.contains(event.relatedTarget)) wrap.classList.remove("is-drag-over");
+      const target = event.target?.closest?.("[data-edit-slot-wrap], [data-order-key]");
+      if (target && !target.contains(event.relatedTarget)) target.classList.remove("is-drag-over");
     }
     onSlotDrop(event) {
-      if (this.mode !== "edit" || !this.editState || this.dragSlotIndex < 0) return;
+      if (this.mode !== "edit" || !this.editState) return;
+      if (this.dragOrderKey) {
+        const orderRow = event.target?.closest?.("[data-order-key]");
+        const fromKey = this.dragOrderKey;
+        this.clearSlotDrag();
+        if (!orderRow) return;
+        event.preventDefault();
+        const toKey = orderRow.dataset.orderKey;
+        if (!toKey || fromKey === toKey) return;
+        const vm = this.editViewModel();
+        const order = this.buildEditOrderItems(vm).map((i) => i.key);
+        const toIdx = order.indexOf(toKey);
+        if (toIdx >= 0) this.moveDeckOrderItem(fromKey, toIdx);
+        return;
+      }
+      if (this.dragSlotIndex < 0) return;
       const wrap = event.target?.closest?.("[data-edit-slot-wrap]");
       const from = this.dragSlotIndex;
       this.clearSlotDrag();
@@ -1457,6 +1985,7 @@ var __agySkillDeckBundle = (() => {
     }
     clearSlotDrag() {
       this.dragSlotIndex = -1;
+      this.dragOrderKey = null;
       for (const el of this.panel?.querySelectorAll(".is-drag-over") || []) el.classList.remove("is-drag-over");
     }
     renderEditList() {
@@ -1547,6 +2076,138 @@ var __agySkillDeckBundle = (() => {
           case "edit-done":
             void this.saveEdit();
             return;
+          case "edit-tab": {
+            const tab = actionElement.dataset.tab === "groups" ? "groups" : "slots";
+            if (state.activeTab !== tab) {
+              state.activeTab = tab;
+              this.syncEditTabVisibility();
+            }
+            return;
+          }
+          case "select-order-item": {
+            const key = actionElement.dataset.orderKey;
+            if (!key) return;
+            state.selectedOrderKey = key;
+            state.groupSkillQuery = "";
+            this.renderEditGroupsView();
+            return;
+          }
+          case "order-up":
+          case "order-down": {
+            const key = actionElement.dataset.orderKey;
+            if (!key) return;
+            const vm = this.editViewModel();
+            const order = this.buildEditOrderItems(vm).map((i) => i.key);
+            const idx = order.indexOf(key);
+            if (idx < 0) return;
+            const toIdx = action === "order-up" ? idx - 1 : idx + 1;
+            this.moveDeckOrderItem(key, toIdx);
+            return;
+          }
+          case "reset-deck-order": {
+            draft.deckOrder = [];
+            state.status = { kind: "ok", text: "已重置排序（点「完成编辑」保存）" };
+            this.updateEditStatus();
+            this.renderEditGroupsView();
+            return;
+          }
+          case "create-group": {
+            const id = `custom:${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+            const cg = { id, name: "新分组", icon: "layers", skills: [] };
+            draft.customGroups.push(cg);
+            state.selectedOrderKey = `group:${id}`;
+            state.groupSkillQuery = "";
+            this.renderEditGroupsView();
+            const input = this.panel?.querySelector("#asd-group-name-input");
+            input?.focus();
+            input?.select?.();
+            return;
+          }
+          case "create-group-with-skill": {
+            const sid = actionElement.dataset.skillId;
+            if (!sid) return;
+            for (const og of draft.customGroups) og.skills = og.skills.filter((x) => x !== sid);
+            const id = `custom:${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+            const cg = { id, name: "新分组", icon: "layers", skills: [sid] };
+            draft.customGroups.push(cg);
+            state.selectedOrderKey = `group:${id}`;
+            state.groupSkillQuery = "";
+            this.renderEditGroupsView();
+            const input = this.panel?.querySelector("#asd-group-name-input");
+            input?.focus();
+            input?.select?.();
+            return;
+          }
+          case "add-skill-to-group": {
+            const gid = actionElement.dataset.groupId;
+            const sid = actionElement.dataset.skillId;
+            if (!gid || !sid) return;
+            for (const og of draft.customGroups) {
+              if (og.id === gid) {
+                if (!og.skills.includes(sid)) og.skills.push(sid);
+              } else {
+                og.skills = og.skills.filter((x) => x !== sid);
+              }
+            }
+            state.selectedOrderKey = `group:${gid}`;
+            this.renderEditGroupsView();
+            return;
+          }
+          case "delete-group": {
+            const key = state.selectedOrderKey || "";
+            if (!key.startsWith("group:custom:")) return;
+            const gid = key.slice("group:".length);
+            draft.customGroups = draft.customGroups.filter((g) => g.id !== gid);
+            draft.deckOrder = draft.deckOrder.filter((k) => k !== key);
+            state.selectedOrderKey = null;
+            this.renderEditGroupsView();
+            return;
+          }
+          case "pick-group-icon": {
+            const key = state.selectedOrderKey || "";
+            const icon = actionElement.dataset.icon;
+            if (!key.startsWith("group:custom:") || !ICON_SET.has(icon)) return;
+            const gid = key.slice("group:".length);
+            const cg = draft.customGroups.find((g) => g.id === gid);
+            if (!cg) return;
+            cg.icon = icon;
+            this.renderEditGroupsView();
+            return;
+          }
+          case "pick-plugin-group-icon": {
+            const key = state.selectedOrderKey || "";
+            const icon = actionElement.dataset.icon;
+            if (!key.startsWith("group:plugin:") || !ICON_SET.has(icon)) return;
+            const gid = key.slice("group:".length);
+            if (!draft.pluginGroupOverrides[gid]) draft.pluginGroupOverrides[gid] = {};
+            if (icon === "layers") delete draft.pluginGroupOverrides[gid].icon;
+            else draft.pluginGroupOverrides[gid].icon = icon;
+            if (!Object.keys(draft.pluginGroupOverrides[gid]).length) delete draft.pluginGroupOverrides[gid];
+            this.renderEditGroupsView();
+            return;
+          }
+          case "reset-plugin-group-name": {
+            const key = state.selectedOrderKey || "";
+            if (!key.startsWith("group:plugin:")) return;
+            const gid = key.slice("group:".length);
+            if (draft.pluginGroupOverrides[gid]) {
+              delete draft.pluginGroupOverrides[gid].name;
+              if (!Object.keys(draft.pluginGroupOverrides[gid]).length) delete draft.pluginGroupOverrides[gid];
+            }
+            this.renderEditGroupsView();
+            return;
+          }
+          case "reset-plugin-group-icon": {
+            const key = state.selectedOrderKey || "";
+            if (!key.startsWith("group:plugin:")) return;
+            const gid = key.slice("group:".length);
+            if (draft.pluginGroupOverrides[gid]) {
+              delete draft.pluginGroupOverrides[gid].icon;
+              if (!Object.keys(draft.pluginGroupOverrides[gid]).length) delete draft.pluginGroupOverrides[gid];
+            }
+            this.renderEditGroupsView();
+            return;
+          }
           case "page-left":
             this.pageRegion(actionElement.closest("[data-asd-scroll-region]"), -1);
             return;
@@ -1658,6 +2319,24 @@ var __agySkillDeckBundle = (() => {
       const input = event.target;
       if (!input || typeof input.dataset !== "object") return;
       const action = input.dataset.action;
+      if (action === "toggle-group-skill") {
+        const key = state.selectedOrderKey || "";
+        const sid = input.dataset.skillId;
+        if (!key.startsWith("group:custom:") || !sid) return;
+        const gid = key.slice("group:".length);
+        const cg = state.draft.customGroups.find((g) => g.id === gid);
+        if (!cg) return;
+        if (input.checked) {
+          for (const og of state.draft.customGroups) {
+            if (og.id !== gid) og.skills = og.skills.filter((x) => x !== sid);
+          }
+          if (!cg.skills.includes(sid)) cg.skills.push(sid);
+        } else {
+          cg.skills = cg.skills.filter((x) => x !== sid);
+        }
+        this.renderEditGroupsView();
+        return;
+      }
       const selectedId = state.selectedSkillId;
       if (!selectedId || action !== "toggle-hidden" && action !== "toggle-pinned") return;
       const draft = state.draft;
@@ -1870,6 +2549,19 @@ var __agySkillDeckBundle = (() => {
         layout: this.collectLayout()
       };
     }
+    applyPluginSources(next) {
+      if (this.disposed || !next || typeof next !== "object") return;
+      this.pluginSources = next;
+      if (this.mode === "deck") {
+        try {
+          this.renderDeck();
+        } catch (error) {
+          this.failOpen(error);
+        }
+      } else if (this.mode === "edit" && this.editState?.activeTab === "groups") {
+        this.renderEditGroupsView();
+      }
+    }
     dispose(reason = "dispose") {
       if (this.disposed) return;
       this.disposed = true;
@@ -1892,6 +2584,14 @@ var __agySkillDeckBundle = (() => {
       this.syncSoonTimer = null;
       this.toastTimer = null;
       this.toastEl = null;
+      try {
+        this.closeGroupPopover();
+      } catch {
+      }
+      try {
+        this.disconnectMenuObserver();
+      } catch {
+      }
       try {
         this.tooltip?.hide();
       } catch {
