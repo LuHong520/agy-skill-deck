@@ -76,6 +76,31 @@ function isRecord(value) {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
 
+function cloneCustomGroups(groups) {
+  if (!Array.isArray(groups)) return [];
+  return groups
+    .filter((g) => isRecord(g) && typeof g.id === 'string' && g.id.startsWith('custom:') && typeof g.name === 'string')
+    .map((g) => ({
+      id: g.id,
+      name: g.name,
+      icon: typeof g.icon === 'string' ? g.icon : 'layers',
+      skills: Array.isArray(g.skills) ? [...new Set(g.skills.filter((id) => typeof id === 'string' && id))] : [],
+    }));
+}
+
+function clonePluginGroupOverrides(overrides) {
+  if (!isRecord(overrides)) return {};
+  const out = {};
+  for (const [key, value] of Object.entries(overrides)) {
+    if (!key.startsWith('plugin:') || !isRecord(value)) continue;
+    const entry = {};
+    if (typeof value.name === 'string' && value.name.trim()) entry.name = value.name.trim();
+    if (typeof value.icon === 'string' && value.icon.trim()) entry.icon = value.icon.trim();
+    if (Object.keys(entry).length > 0) out[key] = entry;
+  }
+  return out;
+}
+
 export function clonePreferences(preferences) {
   return {
     version: 1,
@@ -86,6 +111,11 @@ export function clonePreferences(preferences) {
     pinned: [...(preferences?.pinned || [])],
     theme: cleanTheme(preferences?.theme),
     usage: cloneUsage(preferences?.usage),
+    customGroups: cloneCustomGroups(preferences?.customGroups),
+    pluginGroupOverrides: clonePluginGroupOverrides(preferences?.pluginGroupOverrides),
+    deckOrder: Array.isArray(preferences?.deckOrder)
+      ? [...new Set(preferences.deckOrder.filter((k) => typeof k === 'string' && /^(skill|group):.+/.test(k)))]
+      : [],
   };
 }
 
@@ -102,7 +132,7 @@ function hasOwn(object, key) {
  * 把宿主实时清单与用户偏好合并成视图模型。
  * 宿主清单是“当前有哪些 Skill”的唯一真相；偏好只决定图标/说明/槽位/隐藏置顶。
  */
-export function deriveViewModel({ catalog, preferences, presetSkills, iconNames, presetDescriptions }) {
+export function deriveViewModel({ catalog, preferences, presetSkills, iconNames, presetDescriptions, pluginSources }) {
   const prefs = preferences || {};
   const overrides = isRecord(prefs.iconOverrides) ? prefs.iconOverrides : {};
   const descriptions = isRecord(prefs.descriptionOverrides) ? prefs.descriptionOverrides : {};
@@ -160,18 +190,114 @@ export function deriveViewModel({ catalog, preferences, presetSkills, iconNames,
   const remaining = effectiveAll.filter((s) => !boundIds.has(s.id) && !s.hidden);
   const remainingById = new Map(remaining.map((s) => [s.id, s]));
   const pinnedSkills = [];
+  const unpinnedMap = new Map(remainingById);
   for (const id of pinned) {
-    if (remainingById.has(id)) {
-      pinnedSkills.push(remainingById.get(id));
-      remainingById.delete(id);
+    if (unpinnedMap.has(id)) {
+      pinnedSkills.push(unpinnedMap.get(id));
+      unpinnedMap.delete(id);
     }
   }
-  const bottom = [...pinnedSkills, ...remaining.filter((s) => remainingById.has(s.id))];
+  const bottom = [...pinnedSkills, ...remaining.filter((s) => unpinnedMap.has(s.id))];
+
+  const groupsById = new Map();
+  const assigned = new Set();
+  const rawItems = [];
+  const customGroups = Array.isArray(prefs.customGroups) ? prefs.customGroups : [];
+  for (const cg of customGroups) {
+    if (!cg || !cg.id || !cg.name) continue;
+    const skills = [];
+    for (const sid of Array.isArray(cg.skills) ? cg.skills : []) {
+      if (!remainingById.has(sid) || assigned.has(sid)) continue;
+      assigned.add(sid);
+      skills.push(remainingById.get(sid));
+    }
+    if (skills.length > 0) {
+      const group = {
+        id: cg.id,
+        kind: 'custom',
+        name: cg.name,
+        defaultName: cg.name,
+        icon: iconNames?.has(cg.icon) ? cg.icon : 'layers',
+        iconOverridden: false,
+        nameOverridden: false,
+        skills,
+      };
+      groupsById.set(group.id, group);
+      rawItems.push({ key: `group:${group.id}`, type: 'group', group });
+    }
+  }
+
+  const builtinSet = new Set(Array.isArray(pluginSources?.builtinIds) ? pluginSources.builtinIds : []);
+  const skillToPlugin = isRecord(pluginSources?.skillToPlugin) ? pluginSources.skillToPlugin : {};
+  const pluginsMap = isRecord(pluginSources?.plugins) ? pluginSources.plugins : {};
+  const pluginOverrides = isRecord(prefs.pluginGroupOverrides) ? prefs.pluginGroupOverrides : {};
+  const pluginBuckets = new Map();
+  for (const s of remaining) {
+    if (assigned.has(s.id) || builtinSet.has(s.id)) continue;
+    const pid = skillToPlugin[s.id];
+    if (!pid) continue;
+    if (!pluginBuckets.has(pid)) pluginBuckets.set(pid, []);
+    pluginBuckets.get(pid).push(s);
+  }
+  const emittedPlugins = new Set();
+  for (const s of remaining) {
+    if (assigned.has(s.id)) continue;
+    const pid = !builtinSet.has(s.id) ? skillToPlugin[s.id] : null;
+    const bucket = pid ? pluginBuckets.get(pid) : null;
+    if (bucket && bucket.length >= 2) {
+      if (emittedPlugins.has(pid)) continue;
+      emittedPlugins.add(pid);
+      const groupId = `plugin:${pid}`;
+      const defaultName = pluginsMap[pid]?.name || pid;
+      const ov = isRecord(pluginOverrides[groupId]) ? pluginOverrides[groupId] : {};
+      const name = typeof ov.name === 'string' && ov.name.trim() ? ov.name.trim() : defaultName;
+      const icon = typeof ov.icon === 'string' && iconNames?.has(ov.icon) ? ov.icon : 'layers';
+      const group = {
+        id: groupId,
+        pluginId: pid,
+        kind: 'plugin',
+        name,
+        defaultName,
+        icon,
+        iconOverridden: Boolean(ov.icon && iconNames?.has(ov.icon)),
+        nameOverridden: Boolean(ov.name && ov.name.trim()),
+        skills: bucket,
+      };
+      groupsById.set(groupId, group);
+      rawItems.push({ key: `group:${groupId}`, type: 'group', group });
+    } else {
+      rawItems.push({ key: `skill:${s.id}`, type: 'skill', skill: s });
+    }
+  }
+
+  const rawByKey = new Map(rawItems.map((item) => [item.key, item]));
+  const deckItems = [];
+  for (const key of Array.isArray(prefs.deckOrder) ? prefs.deckOrder : []) {
+    if (rawByKey.has(key)) {
+      deckItems.push(rawByKey.get(key));
+      rawByKey.delete(key);
+    }
+  }
+  for (const id of pinned) {
+    const k = `skill:${id}`;
+    if (rawByKey.has(k)) {
+      deckItems.push(rawByKey.get(k));
+      rawByKey.delete(k);
+    }
+  }
+  for (const item of rawItems) {
+    if (rawByKey.has(item.key)) {
+      deckItems.push(item);
+      rawByKey.delete(item.key);
+    }
+  }
 
   return {
     slots,
     missingBindings,
     bottom,
+    deckItems,
+    groupsById,
     all: effectiveAll,
     byId,
     boundIds,
