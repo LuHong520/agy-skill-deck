@@ -36,7 +36,7 @@ test('sanitize 丢弃旧版悬浮窗字段并保留干净 v1 偏好', () => {
     hidden: ['boo', 'boo'], pinned: ['boost', 'boom', 'boost'],
   };
   const prefs = sanitizePreferences(legacy, opts);
-  assert.deepEqual(Object.keys(prefs).sort(), ['descriptionOverrides', 'hidden', 'iconOverrides', 'pinned', 'quickSlots', 'theme', 'usage', 'version']);
+  assert.deepEqual(Object.keys(prefs).sort(), ['customGroups', 'deckOrder', 'descriptionOverrides', 'hidden', 'iconOverrides', 'pinned', 'pluginGroupOverrides', 'quickSlots', 'theme', 'usage', 'version']);
   assert.deepEqual(prefs.quickSlots, ['plan', '', 'not-in-host', '', '', '', '', '', '']);
   assert.deepEqual(prefs.iconOverrides, { plan: 'clipboard-list' });
   assert.equal(prefs.descriptionOverrides.plan, '自定义说明');
